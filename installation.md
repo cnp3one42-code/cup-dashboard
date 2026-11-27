@@ -381,6 +381,7 @@ sudo ufw allow 443/tcp
 | เปิด `/` แล้ว 404 | ไม่ได้ตั้ง `APP_BASE_PATH` | ตั้งใน `.env` หรือ env ก่อนรัน |
 | เปิด `/cupli-dashboard/` แล้ว asset 404 | build frontend ด้วย base ผิด | `VITE_BASE_PATH=/cupli-dashboard npm run build` ใหม่ |
 | หน้าเว็บขาว + console 404 `/api/meta` | base path ไม่ตรงกัน | ให้ `VITE_BASE_PATH` = `APP_BASE_PATH` |
+| UI ยังฟ้อง 404 หลัง rebuild | browser cache `index.html` เก่า (asset hash เก่าถูกลบ) | `Ctrl+F5` หรือปิดแท็บแล้วเปิดใหม่ |
 | `health` ได้ `db: down` | MONGO_URI ผิด/network/auth | ตรวจ host/port/user/`authSource`; ทดสอบด้วย `survey_db.py` |
 | `health` ได้ `db: down` บน Linux + Mongo เป็น container | ต่อ `localhost` แต่ port ไม่ได้ publish | ใช้ IP container หรือ publish `127.0.0.1:27017` |
 | `tablesInDb: null` | ยังไม่มี `tmp/survey.json` | รัน `scripts/survey_db.py` |
