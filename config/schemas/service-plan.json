@@ -1,5 +1,52 @@
 {
   "schemaVersion": 1,
   "mainCategory": "ข้อมูลตอบสนอง Service Plan",
-  "reports": []
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-adcdfe5b759c",
+      "table": "s_colon_screen_w",
+      "menu": {
+        "main": "ข้อมูลตอบสนอง Service Plan",
+        "sub": "ข้อมูลเพื่อตอบสนอง Service Plan สาขามะเร็ง",
+        "name": "ผลการคัดกรองมะเร็งลำไส้ใหญ่และลำไส้ตรงด้วยวิธี FIT test (workload)"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        { "id": "q1", "label": "ไตรมาส 1", "numerator": ["fitposq1"], "denominator": ["fitnegq1"] },
+        { "id": "q2", "label": "ไตรมาส 2", "numerator": ["fitposq2"], "denominator": ["fitnegq2"] },
+        { "id": "q3", "label": "ไตรมาส 3", "numerator": ["fitposq3"], "denominator": ["fitnegq3"] },
+        { "id": "q4", "label": "ไตรมาส 4", "numerator": ["fitposq4"], "denominator": ["fitnegq4"] }
+      ],
+      "numerator": { "aggregate": "sum" },
+      "denominator": { "aggregate": "sum" },
+      "kpis": [
+        {
+          "id": "tested",
+          "label": "ผู้รับคัดกรอง (คน)",
+          "expr": "num + den",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        },
+        {
+          "id": "pos_rate",
+          "label": "% FIT บวก",
+          "expr": "num / (num + den) * 100",
+          "unit": "%",
+          "decimals": 1,
+          "direction": "neutral",
+          "target": null
+        }
+      ],
+      "primaryKpi": "pos_rate",
+      "notes": "num = FIT บวก (fitposq1..q4), den = FIT ลบ (fitnegq1..q4) · ไตรมาสปีงบประมาณ q1=ต.ค.–ธ.ค."
+    }
+  ]
 }
