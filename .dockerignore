@@ -10,6 +10,7 @@ frontend/dist
 tmp
 logs
 import
+exports
 docs
 answer.txt
 PRD_DASHBOARD_ANSWER.txt

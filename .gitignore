@@ -27,6 +27,7 @@ build/
 tmp/
 logs/
 import/
+exports/
 *.log
 
 # ---- editor / os ----

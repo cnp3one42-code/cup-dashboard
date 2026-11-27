@@ -433,3 +433,56 @@ curl -s http://127.0.0.1:8000/cupli-dashboard/api/health
 - เปิด TLS ที่ nginx (certbot/ใบรับรองของหน่วยงาน)
 - จำกัดพอร์ต backend ให้ bind `127.0.0.1` เท่านั้น
 - M4 จะเพิ่ม login (viewer/admin) — ก่อนใช้งานจริงควรเปิด `AUTH_ENABLED=true`
+
+---
+
+## 7. Export ข้อมูลไปเครื่องอื่น (CSV)
+
+สคริปต์อ่านข้อมูลอย่างเดียว แล้วเขียนเป็น CSV 1 ไฟล์ต่อ collection + zip:
+
+```bat
+cd /d D:\home\github\cup-dashboard
+.venv\Scripts\python.exe scripts\export_csv.py
+```
+
+ผลลัพธ์:
+
+```
+exports/cup_data_csv_<timestamp>/
+├─ data/<collection>.csv     # UTF-8 with BOM (Excel ไทยเปิดได้)
+├─ manifest.csv              # collection, docs, columns, bytes, inCatalog
+├─ README.txt                # วิธี import กลับ
+└─ ...
+
+exports/cup_data_csv_<timestamp>.zip
+```
+
+ตัวเลือก:
+
+```bat
+:: เฉพาะตารางที่อยู่ในเมนูแดชบอร์ด
+.venv\Scripts\python.exe scripts\export_csv.py --catalog-only
+
+:: กำหนดโฟลเดอร์เอง / ไม่ต้อง zip
+.venv\Scripts\python.exe scripts\export_csv.py --out D:\cup_export --no-zip
+```
+
+Import กลับเข้า MongoDB (จาก `README.txt`):
+
+```bash
+# Linux / macOS
+for f in data/*.csv; do
+  name=$(basename "$f" .csv)
+  mongoimport --db data_cup_li --collection "$name" --type csv --file "$f" --headerline
+done
+```
+
+```powershell
+# Windows PowerShell
+Get-ChildItem data\*.csv | ForEach-Object {
+  mongoimport --db data_cup_li --collection $_.BaseName --type csv --file $_.FullName --headerline
+}
+```
+
+> `_id` จะถูก import เป็น string · วันที่เป็น ISO string · object/array ถูกเก็บเป็น JSON string
+> ข้อมูลเป็นข้อมูลสุขภาพระดับหน่วยบริการ — ควรเก็บในเครื่องที่ควบคุมการเข้าถึง
