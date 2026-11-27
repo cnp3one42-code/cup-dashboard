@@ -1,0 +1,39 @@
+# ---- secrets (ห้าม commit) ----
+.env
+.env.*
+!.env.example
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- node ----
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- build output ----
+dist/
+build/
+*.tsbuildinfo
+
+# ---- runtime data ----
+tmp/
+logs/
+import/
+*.log
+
+# ---- editor / os ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- agent state ----
+.thclaws/

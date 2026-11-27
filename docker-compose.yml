@@ -1,0 +1,39 @@
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_BASE_PATH: ${APP_BASE_PATH:-/cupli-dashboard}
+    image: cup-dashboard:0.3.1
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Bangkok
+      APP_BASE_PATH: ${APP_BASE_PATH:-/cupli-dashboard}
+      CONFIG_DIR: /app/config
+      LOG_DIR: /app/logs
+      IMPORT_DIR: /app/import
+    volumes:
+      # จำเป็น: schema/catalog/settings ต้องอยู่ข้ามการ recreate container
+      - ./config:/app/config
+      - ./logs:/app/logs
+      - ./import:/app/import
+    networks:
+      - mongo_net
+    expose:
+      - "8000"
+    # ถ้า nginx อยู่บน host (ไม่ใช่ container) ให้เปิด port นี้แทน expose:
+    # ports:
+    #   - "127.0.0.1:8080:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/cupli-dashboard/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  mongo_net:
+    external: true
+    name: ${MONGO_NETWORK:-mongodb_trixie}

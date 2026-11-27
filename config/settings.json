@@ -1,0 +1,10 @@
+{
+  "appName": "แดชบอร์ดข้อมูลสุขภาพ CUP ลี้",
+  "defaultYear": "2569",
+  "years": ["2564", "2565", "2566", "2567", "2568", "2569", "2570"],
+  "staleDays": 7,
+  "smallSampleThreshold": 30,
+  "maxReportsPerQuery": 20,
+  "locale": "th-TH",
+  "timezone": "Asia/Bangkok"
+}
