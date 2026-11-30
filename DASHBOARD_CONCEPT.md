@@ -30,7 +30,7 @@
 ### ไฟล์อ้างอิงในโปรเจกต์เดิม
 | ไฟล์ | เนื้อหา |
 |---|---|
-| `backend/opendata_master_table.csv` | 1,101 แถว / 1,058 ตาราง — หมวดหมู่, ชื่อรายงาน, `cat_id`, `report_id`, `main_report_id` |
+| `opendata_master_table_version2.csv` | 1,101 แถว / 1,058 ตาราง — หมวดหมู่, ชื่อรายงาน, `cat_id`, `report_id`, `main_report_id` |
 | `SCHEMA_REFERENCE.md` | schema + คำอธิบายตารางที่ต้องใช้ |
 | `h_office_cup_li.csv` | 15 หน่วยบริการ (`hospcode` + `name`) — TAB-delimited |
 | `config.json` | จังหวัด 51 ลำพูน, ปีงบ 2564–2570, `filter.hospcodes` 15 รหัส |

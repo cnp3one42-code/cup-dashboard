@@ -2,27 +2,139 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import OverviewChart from './OverviewChart'
 import OverviewGauge from './OverviewGauge'
 import TrendChart from './TrendChart'
-import { getCatalog, getHealth, getMe, getMeta, getOverview, getRaw, getSchemas, postLogin, postLogout, postQuery, type AuthMe, type Catalog, type KpiValue, type Meta, type OverviewResult, type QueryResult, type RawResult } from './api'
+import GaugeDrill, { groupUnit, groupValue, type GaugeNode } from './GaugeDrill'
+import { getCatalog, getHealth, getMe, getMeta, getOverview, getRaw, getSchemas, postLogin, postLogout, postQuery, type AuthMe, type Catalog, type CatalogReport, type KpiValue, type Meta, type OverviewReport, type OverviewResult, type QueryResult, type RawResult } from './api'
 
+// สร้างต้นไม้เกจ์ หมวดใหญ่ → หมวดย่อย จาก catalog + ค่ารายงาน (กรองปี+หน่วยแล้ว)
+function buildGaugeTree(catalog: Catalog, reports: OverviewReport[], selected: Set<string>): GaugeNode[] {
+  return (catalog.menu ?? []).map((main) => {
+    const mainName = main.main ?? ''
+    const subs: GaugeNode[] = (main.subs ?? []).map((sub) => {
+      const subName = sub.sub ?? ''
+      const avail = reports.filter((r) => r.category === mainName && r.sub === subName)
+      return {
+        key: `${mainName}::${subName}`,
+        name: subName,
+        value: groupValue(avail, selected),
+        unit: groupUnit(avail.filter((r) => selected.has(r.reportKey))),
+        selectedCount: avail.filter((r) => selected.has(r.reportKey)).length,
+        children: [],
+      }
+    })
+    const mainAvail = reports.filter((r) => r.category === mainName)
+    return {
+      key: mainName,
+      name: mainName,
+      value: groupValue(mainAvail, selected),
+      unit: groupUnit(mainAvail.filter((r) => selected.has(r.reportKey))),
+      selectedCount: mainAvail.filter((r) => selected.has(r.reportKey)).length,
+      children: subs,
+    }
+  })
+}
+
+const YEAR_OPTIONS = ['2569', '2570']
 const DEFAULT_YEAR_HINT = '2570 = ปีงบประมาณที่ยังไม่ครบ'
 
 // รายละเอียดขั้นลึก (ตารางรายหน่วย, กราฟแนวโน้ม, ข้อมูลดิบ) ยังไม่เปิดใช้งาน — เปิดได้เมื่อต้องการ
 const ENABLE_DETAILS = false
 
-// ---------------------------------------------------------------- menu tree
-// Only reports that have a configured schema are usable, so the menu shows
-// just those (catalog lists ~1100 reports, of which a subset has a schema).
-function collectReportKeys(catalog: Catalog, schemaKeys: Set<string>): string[] {
-  const keys: string[] = []
-  for (const main of catalog.menu ?? []) {
-    for (const sub of main.subs ?? []) {
-      for (const rep of sub.reports ?? []) {
-        const key = rep.reportKey as string | undefined
-        if (key && schemaKeys.has(key)) keys.push(key)
-      }
-    }
-  }
-  return keys
+// ---------------------------------------------------------------- icons
+const MAIN_ICONS: Record<string, string> = {
+  'การเข้าถึงบริการ': '🏥',
+  'ข้อมูลตอบสนอง Service Plan': '📋',
+  'ข้อมูลทั่วไป': '📊',
+  'ส่งเสริมป้องกัน': '🛡️',
+  'สถานะสุขภาพ': '❤️',
+}
+
+const SUB_ICONS: Array<[RegExp, string]> = [
+  [/มะเร็ง/i, '🎗️'],
+  [/หัวใจ|cardio/i, '❤️'],
+  [/ไต/i, '🫘'],
+  [/ปอด|copd/i, '🫁'],
+  [/จิต|ซึมเศร้า|สมอง/i, '🧠'],
+  [/แม่|เด็ก|ทารก/i, '👶'],
+  [/ฟัน|ทันต|ช่องปาก/i, '🦷'],
+  [/ตา/i, '👁️'],
+  [/ยา|เภสัช/i, '💊'],
+  [/วัณโรค|ติดต่อ/i, '🦠'],
+  [/ประชากร|ชุมชน/i, '👥'],
+  [/โภชนา/i, '🥗'],
+  [/ภูมิคุ้มกัน|vaccine|epi/i, '💉'],
+]
+
+function iconForMain(name: string): string {
+  return MAIN_ICONS[name] ?? '📄'
+}
+
+function iconForSub(name: string): string {
+  for (const [re, icon] of SUB_ICONS) if (re.test(name)) return icon
+  return '📁'
+}
+
+// ---------------------------------------------------------------- tri-state model
+type Tri = 'all' | 'some' | 'none'
+
+function triState(keys: string[], selected: Set<string>): Tri {
+  if (keys.length === 0) return 'none'
+  let hit = 0
+  for (const key of keys) if (selected.has(key)) hit++
+  return hit === 0 ? 'none' : hit === keys.length ? 'all' : 'some'
+}
+
+function TriCheckbox({
+  state,
+  disabled,
+  onChange,
+  label,
+}: {
+  state: Tri
+  disabled?: boolean
+  onChange: () => void
+  label: string
+}) {
+  const ref = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    if (ref.current) ref.current.indeterminate = state === 'some'
+  }, [state])
+  return (
+    <input
+      ref={ref}
+      type="checkbox"
+      className="tri-check"
+      checked={state === 'all'}
+      disabled={disabled}
+      onChange={onChange}
+      // คลิก checkbox ต้องไม่ทำให้การ์ดสลับสถานะเปิด/ปิด
+      onClick={(e) => e.stopPropagation()}
+      aria-label={label}
+    />
+  )
+}
+
+// ---------------------------------------------------------------- selection model
+type ReportRow = CatalogReport & { reportKey: string }
+
+type SubInfo = {
+  key: string
+  name: string
+  reports: ReportRow[]
+  total: number
+  allKeys: string[]
+  usableCount: number
+  selectedCount: number
+  state: Tri
+}
+
+type MainInfo = {
+  name: string
+  subs: SubInfo[]
+  total: number
+  allKeys: string[]
+  usableCount: number
+  selectedCount: number
+  state: Tri
 }
 
 export default function App() {
@@ -31,39 +143,45 @@ export default function App() {
   const [meta, setMeta] = useState<Meta | null>(null)
   const [catalog, setCatalog] = useState<Catalog | null>(null)
   const [schemaKeys, setSchemaKeys] = useState<Set<string>>(new Set())
+  const [noDataKeys, setNoDataKeys] = useState<Set<string>>(new Set())
+  const [queryError, setQueryError] = useState<string | null>(null)
   const [overview, setOverview] = useState<OverviewResult | null>(null)
+  const [expanded, setExpanded] = useState<Set<string>>(new Set())
   const [error, setError] = useState<string | null>(null)
 
+  // การเลือก (ความจริงมีที่เดียว: Set<reportKey>) — checkbox ทุกชั้นคำนวณจากชุดนี้
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [activeKey, setActiveKey] = useState<string | null>(null)
   const [selectedUnits, setSelectedUnits] = useState<Set<string>>(new Set())
-  const [year, setYear] = useState<string>('')
+  const [year, setYear] = useState<string>('2569')
   const [result, setResult] = useState<QueryResult | null>(null)
   const [loading, setLoading] = useState(false)
 
-  const searchRef = useRef<HTMLInputElement>(null)
+  // สถานะเปิด (active) ของหมวดหมู่หลัก/ย่อย เพื่อนำทาง — แยกจาก checkbox ที่เป็นการเลือก
+  const [activeMains, setActiveMains] = useState<Set<string>>(new Set())
+  const [activeSubs, setActiveSubs] = useState<Set<string>>(new Set())
+  const [search, setSearch] = useState('')
+  const [unitsOpen, setUnitsOpen] = useState(false)
 
   // -------- auth gate
   const [loginError, setLoginError] = useState<string | null>(null)
   const [loginBusy, setLoginBusy] = useState(false)
+
   const loadAppData = useCallback(async () => {
     try {
       const [m, c, s] = await Promise.all([getMeta(), getCatalog(), getSchemas()])
       const keys = new Set(s.reports.map((r) => r.reportKey))
       setSchemaKeys(keys)
+      setNoDataKeys(new Set(s.reports.filter((r) => r.tableExists === false).map((r) => r.reportKey)))
       setMeta(m)
       setCatalog(c)
-      setYear(m.defaultYear || '')
+      setYear(YEAR_OPTIONS.includes(m.defaultYear) ? m.defaultYear : YEAR_OPTIONS[0])
       setSelectedUnits(new Set(m.units.map((u) => u.hospcode)))
-      const usable = collectReportKeys(c, keys)
-      if (usable.length > 0) {
-        setSelected(new Set([usable[0]]))
-        setActiveKey(usable[0])
-      }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     }
   }, [])
+
   const handleLogin = useCallback(async (username: string, password: string) => {
     setLoginBusy(true)
     setLoginError(null)
@@ -77,6 +195,7 @@ export default function App() {
       setLoginBusy(false)
     }
   }, [loadAppData])
+
   const handleLogout = useCallback(async () => {
     await postLogout().catch(() => undefined)
     setAuth({ authEnabled: true, user: null })
@@ -84,9 +203,10 @@ export default function App() {
     setCatalog(null)
     setResult(null)
     setOverview(null)
+    setSelected(new Set())
+    setActiveKey(null)
   }, [])
 
-  const allKeys = useMemo(() => collectReportKeys(catalog ?? {}, schemaKeys), [catalog, schemaKeys])
   const allUnitCodes = useMemo(() => (meta?.units ?? []).map((u) => u.hospcode), [meta])
 
   // -------- load health / auth / meta / catalog
@@ -102,27 +222,177 @@ export default function App() {
       .catch((e: Error) => setError(e.message))
   }, [loadAppData])
 
+  // -------- catalog → 3-level model (ทั้ง 3 ชั้น derive จาก selected + schemaKeys)
+  const mains = useMemo<MainInfo[]>(() => {
+    return (catalog?.menu ?? []).map((main) => {
+      const subs: SubInfo[] = (main.subs ?? []).map((sub) => {
+        const reports = (sub.reports ?? []).filter(
+          (r): r is ReportRow => typeof r.reportKey === 'string' && r.reportKey.length > 0,
+        )
+        const allKeys = reports.map((r) => r.reportKey)
+        return {
+          key: `${main.main ?? ''}::${sub.sub ?? ''}`,
+          name: sub.sub ?? '',
+          reports,
+          total: reports.length,
+          allKeys,
+          usableCount: reports.filter((r) => schemaKeys.has(r.reportKey)).length,
+          selectedCount: allKeys.filter((k) => selected.has(k)).length,
+          state: triState(allKeys, selected),
+        }
+      })
+      const allKeys = subs.flatMap((s) => s.allKeys)
+      return {
+        name: main.main ?? '',
+        subs,
+        total: subs.reduce((a, s) => a + s.total, 0),
+        allKeys,
+        usableCount: subs.reduce((a, s) => a + s.usableCount, 0),
+        selectedCount: allKeys.filter((k) => selected.has(k)).length,
+        state: triState(allKeys, selected),
+      }
+    })
+  }, [catalog, schemaKeys, selected])
+
+  const reportIndex = useMemo(() => {
+    const index = new Map<string, { name: string; table: string }>()
+    for (const main of catalog?.menu ?? []) {
+      for (const sub of main.subs ?? []) {
+        for (const rep of sub.reports ?? []) {
+          const key = rep.reportKey
+          if (typeof key === 'string' && key) index.set(key, { name: rep.nameTh ?? key, table: rep.table ?? '' })
+        }
+      }
+    }
+    return index
+  }, [catalog])
+
+  const allSelectableKeys = useMemo(() => mains.flatMap((m) => m.allKeys), [mains])
+  const totalCatalogReports = useMemo(() => mains.reduce((a, m) => a + m.total, 0), [mains])
+
+  const checkedMains = useMemo(() => mains.filter((m) => m.state !== 'none'), [mains])
+
+  // หมวดที่แสดงในขั้นที่ 2 = ถูกเปิด (active) หรือมีรายงานถูกเลือกอยู่
+  const openMains = useMemo(
+    () => mains.filter((m) => activeMains.has(m.name) || m.selectedCount > 0),
+    [mains, activeMains],
+  )
+  // หมวดย่อยที่แสดงในขั้นที่ 3 = ถูกเปิด หรือมีรายงานถูกเลือกอยู่
+  const openSubList = useMemo(
+    () =>
+      openMains.flatMap((main) =>
+        main.subs
+          .filter((sub) => activeSubs.has(sub.key) || sub.selectedCount > 0)
+          .map((sub) => ({ main, sub })),
+      ),
+    [openMains, activeSubs],
+  )
+
+  const query = search.trim().toLowerCase()
+  const matchesSearch = useCallback(
+    (rep: ReportRow) =>
+      !query || (rep.nameTh ?? '').toLowerCase().includes(query) || (rep.table ?? '').toLowerCase().includes(query),
+    [query],
+  )
+
+  // -------- selection mutation — ทุกทางเข้าเรียกฟังก์ชันชุดนี้เท่านั้น
+  const applyKeys = useCallback((keys: string[], checked: boolean) => {
+    setSelected((prev) => {
+      const next = new Set(prev)
+      for (const key of keys) {
+        if (checked) next.add(key)
+        else next.delete(key)
+      }
+      return next
+    })
+  }, [])
+
+  const toggleKeys = useCallback(
+    (keys: string[]) => {
+      if (keys.length === 0) return
+      const allSelected = keys.every((k) => selected.has(k))
+      applyKeys(keys, !allSelected)
+      if (!allSelected) setActiveKey(keys[0])
+      else setActiveKey((cur) => (cur && keys.includes(cur) ? null : cur))
+    },
+    [applyKeys, selected],
+  )
+
+  const toggleReport = useCallback(
+    (key: string) => {
+      const willSelect = !selected.has(key)
+      setSelected((prev) => {
+        const next = new Set(prev)
+        if (willSelect) next.add(key)
+        else next.delete(key)
+        return next
+      })
+      if (willSelect) setActiveKey(key)
+    },
+    [selected],
+  )
+
+  const toggleActiveMain = useCallback((name: string) => {
+    setActiveMains((prev) => {
+      const next = new Set(prev)
+      if (next.has(name)) next.delete(name)
+      else next.add(name)
+      return next
+    })
+  }, [])
+
+  const toggleActiveSub = useCallback((key: string) => {
+    setActiveSubs((prev) => {
+      const next = new Set(prev)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
+  }, [])
+
+  // activeKey ต้องชี้ไปยังรายงานที่ถูกเลือกเสมอ (ถ้าไม่มี ให้เป็นตัวแรกที่เลือก)
+  useEffect(() => {
+    if (activeKey && selected.has(activeKey)) return
+    const first = selected.values().next().value
+    setActiveKey(first ?? null)
+  }, [selected, activeKey])
+
+  const toggleUnit = useCallback((code: string) => {
+    setSelectedUnits((prev) => {
+      const next = new Set(prev)
+      if (next.has(code)) next.delete(code)
+      else next.add(code)
+      return next
+    })
+  }, [])
+
   // -------- run query when filters / active report change
   useEffect(() => {
     if (!activeKey) {
       setResult(null)
+      setQueryError(null)
       return
     }
     setLoading(true)
+    setQueryError(null)
     const units = selectedUnits.size === allUnitCodes.length ? null : [...selectedUnits]
     postQuery({ key: activeKey, year: year || null, units })
-      .then(setResult)
-      .catch((e: Error) => setError(e.message))
+      .then((res) => {
+        setResult(res)
+      })
+      .catch((e: Error) => {
+        setResult(null)
+        setQueryError(e.message)
+      })
       .finally(() => setLoading(false))
   }, [activeKey, year, selectedUnits, allUnitCodes])
 
-  // ผลงานรวม (cockpit gauge) ตามปี + หน่วยที่เลือก — โชว์เสมอ (permanent)
+  // ผลงานรวม (cockpit gauge) ตามปี + หน่วยที่เลือก — โชว์เสมอ
   useEffect(() => {
     if (!year) {
       setOverview(null)
       return
     }
-    // null = ทุกหน่วย, [] = ไม่เลือกหน่วยใด, มิฉะนั้น = กลุ่มที่เลือก
     const units =
       selectedUnits.size === 0 ? [] : selectedUnits.size === allUnitCodes.length ? null : [...selectedUnits]
     getOverview(year, units)
@@ -130,67 +400,45 @@ export default function App() {
       .catch(() => setOverview(null))
   }, [year, selectedUnits, allUnitCodes])
 
-  const toggleUnit = useCallback(
-    (code: string) => {
-      setSelectedUnits((prev) => {
-        const next = new Set(prev)
-        if (next.has(code)) next.delete(code)
-        else next.add(code)
-        return next
-      })
-    },
-    [],
-  )
-
-  const toggleReport = useCallback(
-    (key: string) => {
-      setSelected((prev) => {
-        const next = new Set(prev)
-        if (next.has(key)) next.delete(key)
-        else next.add(key)
-        return next
-      })
-      setActiveKey(key)
-    },
-    [],
-  )
-
-  const toggleMain = useCallback(
-    (keys: string[], checked: boolean) => {
-      setSelected((prev) => {
-        const next = new Set(prev)
-        for (const k of keys) checked ? next.add(k) : next.delete(k)
-        return next
-      })
-      if (checked && keys.length) setActiveKey(keys[0])
-    },
-    [],
-  )
-
-  const toggleSub = useCallback(
-    (keys: string[], checked: boolean) => {
-      setSelected((prev) => {
-        const next = new Set(prev)
-        for (const k of keys) checked ? next.add(k) : next.delete(k)
-        return next
-      })
-      if (checked && keys.length) setActiveKey(keys[0])
-    },
-    [],
-  )
-
-  const query = searchRef.current?.value.toLowerCase() ?? ''
-
-  // ค่าเกจ์หลัก depend on selection state ของรายงาน (None / Some / All) เช่นเดียวกับหน่วย
-  // None = 0 (เข็มไม่กระดิก), Some = ค่าเฉลี่ยรายงานที่เลือก, All = ผลงานรวมทุกหมวด
-  const selectedReport = overview?.reports.find((r) => r.reportKey === activeKey) ?? null
+  // -------- ค่าเกจ์หลัก: เฉลี่ยเฉพาะรายงานหน่วยเดียวกัน (% ก่อน แล้วค่อย count/ratio)
   const selReports = (overview?.reports ?? []).filter((r) => selected.has(r.reportKey))
-  const selValues = selReports.map((r) => r.value).filter((v): v is number => typeof v === 'number')
-  const topValue = selValues.length === 0 ? 0 : Math.round((selValues.reduce((a, b) => a + b, 0) / selValues.length) * 10) / 10
+  const pctReports = selReports.filter((r) => r.unit === '%' && typeof r.value === 'number')
+  const countReports = selReports.filter((r) => r.unit !== '%' && typeof r.value === 'number')
+  const activeGroup = pctReports.length > 0 ? pctReports : countReports
+  const topUnit = activeGroup.length > 0 ? (activeGroup[0].unit ?? '%') : '%'
+  const topValue =
+    activeGroup.length === 0
+      ? 0
+      : Math.round((activeGroup.reduce((a, r) => a + (r.value as number), 0) / activeGroup.length) * 100) / 100
+  const mixedNote =
+    pctReports.length > 0 && countReports.length > 0 ? ` · อีก ${countReports.length} รายงานเป็นจำนวนนับ` : ''
   const topTitle =
-    selValues.length === 0 ? 'ไม่เลือกรายงาน' : selValues.length === allKeys.length ? 'ผลงานรวมทุกหมวดหมู่' : `รายงานที่เลือก (${selValues.length})`
+    selected.size === 0
+      ? 'ไม่เลือกรายงาน'
+      : selected.size === allSelectableKeys.length && allSelectableKeys.length > 1
+        ? 'ผลงานรวมทุกหมวดหมู่'
+        : `รายงานที่เลือก (${selected.size})`
   const topSubtitle =
-    selValues.length === 0 ? 'กรุณาเลือกรายงานจากเมนู' : selectedReport ? selectedReport.name : `เฉลี่ย ${selValues.length} รายงาน`
+    selected.size === 0
+      ? 'กรุณาเลือกรายงานจากรายการด้านบน'
+      : activeGroup.length === 0
+        ? 'รายงานที่เลือกยังไม่มีข้อมูลในปีนี้'
+        : activeGroup.length === 1
+          ? activeGroup[0].name + mixedNote
+          : `เฉลี่ย ${activeGroup.length} รายงาน${mixedNote}`
+
+  const gaugeTree = useMemo(
+    () => buildGaugeTree(catalog ?? {}, overview?.reports ?? [], selected),
+    [catalog, overview, selected],
+  )
+  const toggleNode = useCallback((key: string) => {
+    setExpanded((prev) => {
+      const next = new Set(prev)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
+  }, [])
 
   if (auth?.authEnabled && !auth.user) {
     return <Login onLogin={handleLogin} busy={loginBusy} error={loginError} />
@@ -202,13 +450,18 @@ export default function App() {
         <div className="hero-row">
           <div>
             <h1>{meta?.appName ?? 'แดชบอร์ดข้อมูลสุขภาพ CUP ลี้'}</h1>
-            <p className="subtitle">ภาพรวมรายงาน Service Plan · เปรียบเทียบ Overall (15 หน่วย) กับกลุ่มที่เลือก</p>
+            <p className="subtitle">เลือกหมวดหมู่ → หมวดย่อย → รายงาน เพื่อดูภาพรวมผลงาน</p>
           </div>
-          {auth?.user && (
-            <button className="btn" onClick={handleLogout}>
-              ออกจากระบบ ({auth.user.role})
-            </button>
-          )}
+          <div className="hero-actions">
+            <span className="pill">
+              ใช้ได้ {schemaKeys.size} / {totalCatalogReports} รายงาน
+            </span>
+            {auth?.user && (
+              <button className="btn" onClick={handleLogout}>
+                ออกจากระบบ ({auth.user.role})
+              </button>
+            )}
+          </div>
         </div>
       </header>
 
@@ -219,191 +472,372 @@ export default function App() {
         </section>
       )}
 
-      <div className="layout">
-        {/* ---------------- sidebar: menu + filters ---------------- */}
-        <aside className="sidebar">
-          <div className="card filter-card">
-            <h2>รายงาน</h2>
-            <span className="hint">เฉพาะรายงานที่มี schema ({allKeys.length})</span>
-            <div className="filter-row">
-              <button
-                className="btn"
-                onClick={() => {
-                  setSelected(new Set(allKeys))
-                  setActiveKey(null)
+      {/* ---------------- filters ---------------- */}
+      <section className="card filter-bar">
+        <div className="filter-group">
+          <span className="filter-label">ปีงบประมาณ</span>
+          <div className="chip-row">
+            {YEAR_OPTIONS.map((y) => (
+              <button key={y} className={`chip ${y === year ? 'chip-on' : ''}`} onClick={() => setYear(y)}>
+                {y}
+              </button>
+            ))}
+          </div>
+          {year === '2570' && <span className="hint">{DEFAULT_YEAR_HINT}</span>}
+        </div>
+        <div className="filter-group filter-group-right">
+          <span className="filter-label">
+            หน่วยบริการ {selectedUnits.size}/{allUnitCodes.length}
+          </span>
+          <div className="chip-row">
+            <button className="btn" onClick={() => setSelectedUnits(new Set(allUnitCodes))}>
+              เลือกทั้งหมด
+            </button>
+            <button className="btn" onClick={() => setSelectedUnits(new Set())}>
+              ล้าง
+            </button>
+            <button className="btn" onClick={() => setUnitsOpen((v) => !v)}>
+              {unitsOpen ? 'ซ่อนรายชื่อ' : 'ดูรายชื่อ'}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {unitsOpen && (
+        <section className="card unit-panel">
+          {(meta?.units ?? []).map((u) => (
+            <label key={u.hospcode} className="unit-item">
+              <input type="checkbox" checked={selectedUnits.has(u.hospcode)} onChange={() => toggleUnit(u.hospcode)} />
+              <code>{u.hospcode}</code>
+              <span>{u.name}</span>
+            </label>
+          ))}
+        </section>
+      )}
+
+      {/* ---------------- level 1: หมวดหมู่หลัก ---------------- */}
+      <section className="step">
+        <div className="step-head">
+          <span className="step-badge">ขั้นที่ 1</span>
+          <h2>หมวดหมู่หลัก</h2>
+          <span className="hint">
+            {checkedMains.length}/{mains.length} หมวด · เปิดดู {openMains.length} · เลือกแล้ว {selected.size} รายงาน
+          </span>
+          <div className="step-actions">
+            <button className="btn" onClick={() => applyKeys(allSelectableKeys, true)}>
+              เลือกทั้งหมด
+            </button>
+            <button className="btn" onClick={() => applyKeys(allSelectableKeys, false)}>
+              ล้างทั้งหมด
+            </button>
+            <button
+              className="btn"
+              onClick={() => setActiveMains(activeMains.size === mains.length ? new Set() : new Set(mains.map((m) => m.name)))}
+            >
+              {activeMains.size === mains.length ? 'ย่อทั้งหมด' : 'ขยายทั้งหมด'}
+            </button>
+          </div>
+        </div>
+        <div className="pick-grid">
+          {mains.map((main) => {
+            const open = activeMains.has(main.name)
+            return (
+              <div
+                key={main.name}
+                role="button"
+                tabIndex={0}
+                className={`pick-card ${open ? 'pick-open' : ''} ${main.state !== 'none' ? 'pick-selected' : ''}`}
+                onClick={() => toggleKeys(main.allKeys)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    toggleKeys(main.allKeys)
+                  }
                 }}
               >
-                เลือกทั้งหมด
-              </button>
-              <button
-                className="btn"
-                onClick={() => {
-                  setSelected(new Set())
-                  setActiveKey(null)
-                }}
-              >
-                ล้าง
-              </button>
+                <TriCheckbox
+                  state={main.state}
+                  onChange={() => toggleKeys(main.allKeys)}
+                  label={`เลือก ${main.name}`}
+                />
+                <span className="pick-icon">{iconForMain(main.name)}</span>
+                <span className="pick-text">
+                  <strong>{main.name}</strong>
+                  <small>
+                    {main.subs.length} หมวดย่อย · {main.total} รายงาน · ใช้ได้ {main.usableCount}
+                    {main.selectedCount > 0 ? ` · เลือกแล้ว ${main.selectedCount}` : ''}
+                  </small>
+                </span>
+                <button
+                  type="button"
+                  className="caret-btn"
+                  aria-label={open ? 'ย่อหมวดย่อย' : 'ขยายหมวดย่อย'}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    toggleActiveMain(main.name)
+                  }}
+                >
+                  {open ? '▾' : '▸'}
+                </button>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* ---------------- level 2: หมวดย่อย ---------------- */}
+      <section className="step">
+        <div className="step-head">
+          <span className="step-badge">ขั้นที่ 2</span>
+          <h2>หมวดหมู่ย่อย</h2>
+          <span className="hint">
+            {openMains.length === 0
+              ? 'คลิกหมวดหมู่หลักเพื่อเปิดหมวดย่อย'
+              : `${openMains.length} หมวดหลักที่เปิดอยู่`}
+          </span>
+        </div>
+        {openMains.length === 0 && <div className="card empty small-empty">ยังไม่ได้เปิดหมวดหมู่หลัก</div>}
+        {openMains.map((main) => (
+          <div className="sub-group" key={main.name}>
+            <div className="sub-group-head">
+              <span className="sub-group-icon">{iconForMain(main.name)}</span>
+              <h3>{main.name}</h3>
+              <span className="hint">
+                เลือกแล้ว {main.selectedCount}/{main.total} · ใช้ได้ {main.usableCount}
+              </span>
+              <div className="step-actions">
+                <button className="btn" onClick={() => applyKeys(main.allKeys, true)}>
+                  เลือกทั้งหมวด
+                </button>
+                <button className="btn" onClick={() => applyKeys(main.allKeys, false)}>
+                  ล้าง
+                </button>
+                <button className="btn" onClick={() => toggleActiveMain(main.name)}>
+                  ย่อ
+                </button>
+              </div>
             </div>
-            <input ref={searchRef} className="search" placeholder="ค้นหารายงาน…" />
-            <div className="tree">
-              {(catalog?.menu ?? []).map((main, mi) => {
-                const mainKeys = (main.subs ?? [])
-                  .flatMap((s) => (s.reports ?? []).map((r) => r.reportKey).filter(Boolean) as string[])
-                  .filter((k) => schemaKeys.has(k))
-                if (mainKeys.length === 0) return null
-                const mainChecked = mainKeys.every((k) => selected.has(k))
-                const mainIndet = mainKeys.some((k) => selected.has(k)) && !mainChecked
-                const hiddenMain = query && !(main.main ?? '').toLowerCase().includes(query)
+            <div className="pick-grid sub-grid">
+              {main.subs.map((sub) => {
+                const open = activeSubs.has(sub.key)
                 return (
-                  <div className="tree-node" key={mi}>
-                    <label className={`tree-label ${mainIndet ? 'indet' : ''}`}>
-                      <input
-                        type="checkbox"
-                        checked={mainChecked}
-                        ref={(el) => el && (el.indeterminate = mainIndet)}
-                        onChange={(e) => toggleMain(mainKeys, e.target.checked)}
-                      />
-                      <span className="tree-caret">▾</span>
-                      <span className={hiddenMain ? 'dim' : ''}>{main.main}</span>
-                    </label>
-                    <div className="tree-children">
-                      {(main.subs ?? []).map((sub, si) => {
-                        const subReports = (sub.reports ?? [])
-                          .map((r) => r.reportKey)
-                          .filter(Boolean) as string[]
-                        const usableSub = subReports.filter((k) => schemaKeys.has(k))
-                        if (usableSub.length === 0) return null
-                        if (subReports.length === 0) return null
-                        const subChecked = usableSub.every((k) => selected.has(k))
-                        const subIndet = usableSub.some((k) => selected.has(k)) && !subChecked
-                        const matchesSub = query && (sub.sub ?? '').toLowerCase().includes(query)
-                        if (hiddenMain && !matchesSub) return null
-                        return (
-                          <div className="tree-node" key={si}>
-                            <label className={`tree-label sub ${subIndet ? 'indet' : ''}`}>
-                              <input
-                                type="checkbox"
-                                checked={subChecked}
-                                ref={(el) => el && (el.indeterminate = subIndet)}
-                                onChange={(e) => toggleSub(usableSub, e.target.checked)}
-                              />
-                              <span className="sub-title">{sub.sub}</span>
-                            </label>
-                            <div className="tree-children">
-                              {(sub.reports ?? []).map((rep, ri) => {
-                                const key = rep.reportKey as string | undefined
-                                if (!key || !schemaKeys.has(key)) return null
-                                if (query && !(rep.nameTh ?? '').toLowerCase().includes(query) && !matchesSub) return null
-                                const active = key === activeKey
-                                return (
-                                  <label className={`report-item ${active ? 'active' : ''}`} key={ri}>
-                                    <input type="checkbox" checked={selected.has(key)} onChange={() => toggleReport(key)} />
-                                    <span>{rep.nameTh ?? key}</span>
-                                  </label>
-                                )
-                              })}
-                            </div>
-                          </div>
-                        )
-                      })}
-                    </div>
+                  <div
+                    key={sub.key}
+                    role="button"
+                    tabIndex={0}
+                    className={`pick-card sub-card ${open ? 'pick-open' : ''} ${sub.state !== 'none' ? 'pick-selected' : ''}`}
+                    onClick={() => toggleKeys(sub.allKeys)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        toggleKeys(sub.allKeys)
+                      }
+                    }}
+                  >
+                    <TriCheckbox
+                      state={sub.state}
+                      onChange={() => toggleKeys(sub.allKeys)}
+                      label={`เลือก ${sub.name}`}
+                    />
+                    <span className="pick-icon">{iconForSub(sub.name)}</span>
+                    <span className="pick-text">
+                      <strong>{sub.name}</strong>
+                      <small>
+                        {sub.total} รายงาน · ใช้ได้ {sub.usableCount}
+                        {sub.selectedCount > 0 ? ` · เลือกแล้ว ${sub.selectedCount}` : ''}
+                      </small>
+                    </span>
+                    <button
+                      type="button"
+                      className="caret-btn"
+                      aria-label={open ? 'ย่อรายการรายงาน' : 'ขยายรายการรายงาน'}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        toggleActiveSub(sub.key)
+                      }}
+                    >
+                      {open ? '▾' : '▸'}
+                    </button>
                   </div>
                 )
               })}
             </div>
-
-            <h2>ปีงบประมาณ</h2>
-            <select value={year} onChange={(e) => setYear(e.target.value)}>
-              {(meta?.bYears ?? []).map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-            {year === '2570' && <p className="hint">{DEFAULT_YEAR_HINT}</p>}
-
-            <h2>หน่วยบริการ ({selectedUnits.size}/{allUnitCodes.length})</h2>
-            <div className="filter-row">
-              <button
-                className="btn"
-                onClick={() => setSelectedUnits(new Set(allUnitCodes))}
-              >
-                เลือกทั้งหมด
-              </button>
-              <button className="btn" onClick={() => setSelectedUnits(new Set())}>
-                ล้าง
-              </button>
-            </div>
-            <div className="unit-list">
-              {(meta?.units ?? []).map((u) => (
-                <label key={u.hospcode} className="unit-item">
-                  <input type="checkbox" checked={selectedUnits.has(u.hospcode)} onChange={() => toggleUnit(u.hospcode)} />
-                  <code>{u.hospcode}</code>
-                  <span>{u.name}</span>
-                </label>
-              ))}
-            </div>
           </div>
-        </aside>
+        ))}
+      </section>
 
-        {/* ---------------- main panel ---------------- */}
-        <section className="content">
-          <div className="card">
-            <OverviewGauge
-              title={topTitle}
-              subtitle={topSubtitle}
-              value={topValue}
-              footer={`ปี ${overview?.year ?? '–'} · ${
-                selValues.length === 0
-                  ? 'ไม่เลือกรายงาน'
-                  : selValues.length === allKeys.length
-                  ? 'ทุกหมวด'
-                  : `${selValues.length} รายงาน`
-              } · ${selectedUnits.size}/${allUnitCodes.length} หน่วย`}
-              height={300}
+      {/* ---------------- level 3: รายงาน ---------------- */}
+      <section className="step">
+        <div className="step-head">
+          <span className="step-badge">ขั้นที่ 3</span>
+          <h2>รายงาน</h2>
+          <span className="hint">
+            {openSubList.length === 0 ? 'คลิกหมวดหมู่ย่อยเพื่อเปิดรายการรายงาน' : `${openSubList.length} หมวดย่อยที่เปิดอยู่`}
+          </span>
+          <div className="step-actions">
+            <input
+              className="search search-inline"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="ค้นหาชื่อรายงาน หรือชื่อตาราง…"
             />
           </div>
-          {(overview?.categories ?? []).length > 0 && (
-            <div className="gauge-grid">
-              {overview!.categories.map((cat) => {
-                // เกจ์หมวดสอดคล้องการเลือกรายงาน: เฉพาะรายงานในหมวดที่ถูกเลือก
-                const catReports = overview!.reports.filter((r) => r.category === cat.name && selected.has(r.reportKey))
-                const catVals = catReports.map((r) => r.value).filter((v): v is number => typeof v === 'number')
-                const catValue =
-                  catVals.length === 0
-                    ? 0
-                    : Math.round((catVals.reduce((a, b) => a + b, 0) / catVals.length) * 10) / 10
-                return (
-                  <div className="card" key={cat.name}>
-                    <OverviewGauge
-                      title={cat.name}
-                      value={catValue}
-                      footer={`${catVals.length} รายงานที่เลือก`}
-                      highlight={selectedReport?.category === cat.name}
-                      height={210}
-                    />
-                  </div>
-                )
-              })}
+        </div>
+        {openSubList.length === 0 && <div className="card empty small-empty">ยังไม่ได้เปิดหมวดหมู่ย่อย</div>}
+
+        {openSubList.map(({ main, sub }) => {
+          const rows = sub.reports.filter(matchesSearch)
+          if (query.length > 0 && rows.length === 0) return null
+          return (
+            <div className="sub-block block-open" key={sub.key}>
+              <div className="sub-block-head">
+                <TriCheckbox
+                  state={sub.state}
+                  onChange={() => toggleKeys(sub.allKeys)}
+                  label={`เลือกทั้งหมดใน ${sub.name}`}
+                />
+                <button type="button" className="block-title" onClick={() => toggleActiveSub(sub.key)} title="ย่อรายการ">
+                  <span>{iconForSub(sub.name)}</span>
+                  <strong>{sub.name}</strong>
+                  <small>
+                    {main.name} · เลือกแล้ว {sub.selectedCount}/{sub.total} · ใช้ได้ {sub.usableCount}
+                  </small>
+                </button>
+                <span className="block-actions">
+                  <button className="btn" onClick={() => applyKeys(sub.allKeys, true)}>
+                    เลือกทั้งหมด
+                  </button>
+                  <button className="btn" onClick={() => applyKeys(sub.allKeys, false)}>
+                    ล้าง
+                  </button>
+                  <button className="btn" onClick={() => toggleActiveSub(sub.key)}>
+                    ย่อ
+                  </button>
+                </span>
+              </div>
+              <div className="report-list">
+                {rows.map((rep, i) => {
+                  const key = rep.reportKey
+                  const usable = schemaKeys.has(key)
+                  const checked = selected.has(key)
+                  return (
+                    <div key={key} className={`report-row ${checked ? 'row-on' : ''}`}>
+                      <span className="row-num">{i + 1}</span>
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggleReport(key)}
+                        aria-label={`เลือก ${rep.nameTh ?? key}`}
+                      />
+                      <code className="table-chip">{rep.table}</code>
+                      <button
+                        type="button"
+                        className={`row-name ${usable ? '' : 'row-name-off'}`}
+                        onClick={() => usable && setActiveKey(key)}
+                        title={usable ? rep.nameTh : 'ยังไม่มี schema สำหรับรายงานนี้'}
+                      >
+                        {rep.nameTh ?? key}
+                      </button>
+                      {!usable ? (
+                        <span className="badge-off">ไม่มี schema</span>
+                      ) : noDataKeys.has(key) ? (
+                        <span className="badge-off">ไม่มีข้อมูลใน DB</span>
+                      ) : (
+                        checked && <span className="badge-on">เลือก</span>
+                      )}
+                    </div>
+                  )
+                })}
+                {rows.length === 0 && <div className="empty-row">ไม่พบรายงานที่ตรงกับคำค้น</div>}
+              </div>
             </div>
-          )}
-          {loading && <div className="loading">กำลังโหลด…</div>}
-          {result && <Overview result={result} />}
-          {!result && !loading && (
-            <div className="card empty">
-              เลือกรายงานจากเมนูด้านซ้ายเพื่อดูภาพรวม
-            </div>
-          )}
-          <div className="disclaimer">
-            <p>หมายเหตุ: Overall คำนวณจากหน่วยบริการในขอบเขต CUP ลี้ทั้ง {result?.scope.units ?? '15'} หน่วยที่มีข้อมูล · ไม่ใช่การเทียบกับ HDC · ปี 2570 เป็นปีงบประมาณที่ยังไม่ครบ</p>
+          )
+        })}
+        {openSubList.length > 0 && (
+          <p className="hint">
+            รายงานที่ยังไม่มี schema จะแสดงแบบจางและเลือกไม่ได้ · คลิกการ์ดหมวดเพื่อเปิด/ปิดรายการ
+          </p>
+        )}
+      </section>
+
+      {/* ---------------- selection summary ---------------- */}
+      <section className="card select-summary">
+        <div className="summary-head">
+          <h2>สรุปการเลือก</h2>
+          <div className="chip-row">
+            <button className="btn" onClick={() => applyKeys(allSelectableKeys, true)}>
+              เลือกทั้งหมด ({allSelectableKeys.length})
+            </button>
+            <button className="btn" onClick={() => applyKeys(allSelectableKeys, false)}>
+              ล้าง
+            </button>
           </div>
-          <footer className="footer">
-            <span>basePath: {health?.basePath}</span>
-            <span>version: {health?.version}</span>
-          </footer>
-        </section>
-      </div>
+        </div>
+        <p className="summary-line">
+          ปีงบประมาณ <strong>{year || '–'}</strong> · หน่วยบริการ{' '}
+          <strong>
+            {selectedUnits.size}/{allUnitCodes.length}
+          </strong>{' '}
+          · เลือกแล้ว <strong>{selected.size}</strong> รายงาน
+          {selected.size > 0 && activeGroup.length === 0 && <span className="warn"> · รายงานที่เลือกยังไม่มีข้อมูลในปีนี้</span>}
+        </p>
+        {selected.size > 0 && (
+          <div className="tag-list">
+            {[...selected].map((key) => {
+              const info = reportIndex.get(key)
+              return (
+                <span className="tag" key={key}>
+                  <code>{info?.table ?? key}</code>
+                  <span className="tag-name">{info?.name ?? key}</span>
+                  <button type="button" className="tag-x" onClick={() => applyKeys([key], false)} aria-label="ลบ">
+                    ×
+                  </button>
+                </span>
+              )
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* ---------------- gauges ---------------- */}
+      <section className="step">
+        <div className="step-head">
+          <span className="step-badge">ภาพรวม</span>
+          <h2>เกจ์ผลงาน</h2>
+          <span className="hint">เฉลี่ยจากรายงานที่เลือก · ปี {overview?.year ?? year ?? '–'}</span>
+        </div>
+        <div className="card">
+          <OverviewGauge
+            title={topTitle}
+            subtitle={topSubtitle}
+            value={topValue}
+            footer={`ปี ${overview?.year ?? '–'} · ${selected.size} รายงาน · ${selectedUnits.size}/${allUnitCodes.length} หน่วย`}
+            height={320}
+            unit={topUnit}
+          />
+        </div>
+        {gaugeTree.length > 0 && (
+          <GaugeDrill nodes={gaugeTree} expanded={expanded} onToggle={toggleNode} activeReport={selReports[0] ?? null} />
+        )}
+        {loading && <div className="loading">กำลังโหลด…</div>}
+        {queryError && !loading && (
+          <div className="card empty small-empty">
+            รายงานที่กำลังดูอยู่ยังดึงข้อมูลไม่ได้: {queryError}
+          </div>
+        )}
+        {result && <Overview result={result} />}
+        {!result && !loading && !queryError && <div className="card empty">เลือกรายงานจากรายการด้านบนเพื่อดูภาพรวม</div>}
+        <div className="disclaimer">
+          <p>
+            หมายเหตุ: Overall คำนวณจากหน่วยบริการในขอบเขต CUP ลี้ทั้ง {result?.scope.units ?? '15'} หน่วยที่มีข้อมูล ·
+            ไม่ใช่การเทียบกับ HDC · ปี 2570 เป็นปีงบประมาณที่ยังไม่ครบ
+          </p>
+        </div>
+        <footer className="footer">
+          <span>basePath: {health?.basePath}</span>
+          <span>version: {health?.version}</span>
+        </footer>
+      </section>
     </main>
   )
 }

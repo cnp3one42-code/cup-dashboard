@@ -5,7 +5,7 @@
 > **สถานะ:** ยังไม่เริ่มเขียนโค้ด — รออนุมัติเข้า M0
 > **URL เป้าหมาย:** `https://erp-leehospital.moph.go.th/cupli-dashboard/` (sub-path ของ ERP)
 > **เจ้าของระบบ:** ทีมพัฒนา CUP ลี้
-> **เอกสารที่เกี่ยวข้อง:** `DASHBOARD_CONCEPT.md`, `SCHEMA_REFERENCE.md`, `PRD.md` (ระบบ fetcher), `opendata_master_table.csv`, `h_office_cup_li.csv`
+> **เอกสารที่เกี่ยวข้อง:** `DASHBOARD_CONCEPT.md`, `SCHEMA_REFERENCE.md`, `PRD.md` (ระบบ fetcher), `opendata_master_table_version2.csv`, `h_office_cup_li.csv`
 
 **ลำดับความสำคัญของเอกสาร (เมื่อขัดกัน):** `PRD_DASHBOARD.md` (ไฟล์นี้) → `DASHBOARD_CONCEPT.md` → `PRD.md` ของ fetcher
 
@@ -73,7 +73,7 @@
 |---|---|
 | MongoDB `data_cup_li` | 1 ตาราง = 1 collection · metadata แถว: `_id`, `_refreshed_at`, `_batch_id` · ฟิลด์ตาม schema ต้นทาง + `b_year` (string) |
 | MongoDB `dashboard_meta` | เก็บ audit + schema mirror (เขียนได้เฉพาะฐานนี้) |
-| `opendata_master_table.csv` | **แหล่งความจริงของเมนู** — คอลัมน์: `หมวดหมู่หลัก`, `หมวดหมู่ย่อย`, `ชื่อรายงาน (English)` (= tableName), `ชื่อรายงาน (ไทย)`, `cat_id`, `report_id`, `main_report_id` |
+| `opendata_master_table_version2.csv` | **แหล่งความจริงของเมนู** — คอลัมน์: `หมวดหมู่หลัก`, `หมวดหมู่ย่อย`, `ชื่อรายงาน (English)` (= tableName), `ชื่อรายงาน (ไทย)`, `cat_id`, `report_id`, `main_report_id` |
 | `h_office_cup_li.csv` | 15 หน่วยบริการ (`hospcode` + `name`, TAB-delimited) |
 | Connection string | จาก `.env` (`MONGO_URI`) — **ห้าม hardcode, ห้าม commit** |
 

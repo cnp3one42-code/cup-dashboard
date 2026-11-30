@@ -168,6 +168,7 @@ def overview(year: str | int | None = None, units: str | None = None) -> dict:
                 "reportKey": key,
                 "name": result["reportName"] or (entry.schema.get("menu") or {}).get("name", "") or key,
                 "category": (catalog.get(key) or {}).get("main", ""),
+                "sub": (catalog.get(key) or {}).get("sub", ""),
                 "primaryKpi": primary,
                 "label": kpi["label"],
                 "unit": kpi["unit"],
@@ -204,13 +205,19 @@ def overview(year: str | int | None = None, units: str | None = None) -> dict:
 
 @api.get("/schemas", dependencies=[Depends(auth.require_auth)])
 def schemas_list() -> dict:
-    entries = schemas.all_entries()
-    return {
-        "reports": [
-            {"reportKey": key, "table": entry.schema.get("table", ""), "ok": (schemas.validate(key) or {}).get("ok", False)}
-            for key, entry in sorted(entries.items())
-        ]
-    }
+    out = []
+    for key, entry in sorted(schemas.all_entries().items()):
+        table = entry.schema.get("table", "")
+        exists, _ = schemas.collection_fields(table)
+        out.append(
+            {
+                "reportKey": key,
+                "table": table,
+                "ok": (schemas.validate(key) or {}).get("ok", False),
+                "tableExists": exists,
+            }
+        )
+    return {"reports": out}
 
 
 @api.get("/admin/schemas", dependencies=[Depends(auth.require_admin)])

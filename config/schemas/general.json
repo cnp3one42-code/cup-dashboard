@@ -1,5 +1,1273 @@
 {
   "schemaVersion": 1,
   "mainCategory": "ข้อมูลทั่วไป",
-  "reports": []
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-f3f6bbfb277d",
+      "table": "s_pcc1",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "ข้อมูลพื้นฐานและสรุปผู้รับบริการ",
+        "name": "ข้อมูลพื้นฐานและสรุปผู้รับบริการจำแนกตามหน่วยบริการ"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "type_13",
+            "uc",
+            "sso",
+            "ofc",
+            "osm",
+            "ageing",
+            "child",
+            "disab",
+            "home",
+            "village",
+            "school",
+            "student",
+            "childcenter",
+            "caregiver",
+            "osk",
+            "opd",
+            "opd_visit",
+            "opd_pt",
+            "opd_pt_visit"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 19 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-67db729c689a",
+      "table": "s_card",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "ความครอบคลุมการมีหลักประกันสุขภาพโดยรัฐ",
+        "name": "ร้อยละความครอบคลุมสิทธิในระบบหลักประกันสุขภาพของประเทศ"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "pop",
+            "inscl1",
+            "inscl2",
+            "inscl3",
+            "inscl4",
+            "inscl5"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 6 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-f6b2b0192db4",
+      "table": "s_hospital1",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "จำนวนหน่วยงานสาธารณสุข",
+        "name": "จำนวนหน่วยบริการ จำแนกตามระดับ Service Plan"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "A",
+            "S",
+            "M1",
+            "M2",
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 7 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-d4e1bfb65a4e",
+      "table": "s_hospital",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "จำนวนหน่วยงานสาธารณสุข",
+        "name": "จำนวนหน่วยบริการสังกัดสำนักงานปลัดกระทรวงสาธารณสุข จำแนกตามระดับของสถานพยาบาล"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "hosptype5",
+            "hosptype6",
+            "hosptype7",
+            "hosptype18",
+            "hosptype4_8_13_17",
+            "hosptype2"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 6 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-914910bb03f1",
+      "table": "s_volunteer_health",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "บุคลากรสาธารณสุข",
+        "name": "จำนวนอาสาสมัครสาธารณสุขประจำหมู่บ้าน"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "result",
+            "type1",
+            "type2",
+            "type3",
+            "type4",
+            "type5"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 6 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-00dd6c891177",
+      "table": "s_provider",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "บุคลากรสาธารณสุข",
+        "name": "จำนวนบุคลากรสาธารณสุขจากแฟ้ม PROVIDER จำแนกตาม PROVIDERTYPE"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "total",
+            "type1",
+            "type2",
+            "type3",
+            "type4",
+            "type5",
+            "type6",
+            "type7",
+            "type8",
+            "type9",
+            "type10",
+            "type11",
+            "type81",
+            "type82",
+            "type83",
+            "type84",
+            "type85"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 17 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-b2ec41f4b2c9",
+      "table": "s_labor_sex_age",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "ประชากร",
+        "name": "ประชากรต่างด้าว จำแนกเพศ กลุ่มอายุรายปี"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "male_g1",
+            "female_g1",
+            "male_g2",
+            "female_g2",
+            "male_g3",
+            "female_g3",
+            "male_g4",
+            "female_g4",
+            "male_g5",
+            "female_g5",
+            "male_g6",
+            "female_g6",
+            "male_g7",
+            "female_g7",
+            "male_g8",
+            "female_g8",
+            "male_g9",
+            "female_g9",
+            "male_g10",
+            "female_g10",
+            "male_g11",
+            "female_g11",
+            "male_g12",
+            "female_g12",
+            "male_g13",
+            "female_g13",
+            "male_g14",
+            "female_g14",
+            "male_g15",
+            "female_g15",
+            "male_g16",
+            "female_g16",
+            "male_g17",
+            "female_g17",
+            "male_g18",
+            "female_g18",
+            "male_g19",
+            "female_g19",
+            "male_g20",
+            "female_g20",
+            "male_g21",
+            "female_g21",
+            "male_g22",
+            "female_g22"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 44 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-220e93b6f9a8",
+      "table": "s_pop_sex_age",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "ประชากร",
+        "name": "ประชากรจำแนกเพศ กลุ่มอายุรายปี"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "male_g1",
+            "female_g1",
+            "male_g2",
+            "female_g2",
+            "male_g3",
+            "female_g3",
+            "male_g4",
+            "female_g4",
+            "male_g5",
+            "female_g5",
+            "male_g6",
+            "female_g6",
+            "male_g7",
+            "female_g7",
+            "male_g8",
+            "female_g8",
+            "male_g9",
+            "female_g9",
+            "male_g10",
+            "female_g10",
+            "male_g11",
+            "female_g11",
+            "male_g12",
+            "female_g12",
+            "male_g13",
+            "female_g13",
+            "male_g14",
+            "female_g14",
+            "male_g15",
+            "female_g15",
+            "male_g16",
+            "female_g16",
+            "male_g17",
+            "female_g17",
+            "male_g18",
+            "female_g18",
+            "male_g19",
+            "female_g19",
+            "male_g20",
+            "female_g20",
+            "male_g21",
+            "female_g21",
+            "male_g22",
+            "female_g22"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 44 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-7946a2a38724",
+      "table": "s_person_pyramid",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "ประชากร",
+        "name": "ปิรามิดประชากรจำแนกเพศ กลุ่มอายุ"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "groupcode",
+            "male",
+            "female",
+            "total"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 4 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-3cdaed4f7b84",
+      "table": "s_midyearpopmoph",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "ประชากร",
+        "name": "ประชากร<font color=red>ทะเบียนราษฏร์</font> ย้อนหลัง 3 ปี"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "male2",
+            "female2",
+            "total2",
+            "male1",
+            "female1",
+            "total1",
+            "male",
+            "female",
+            "total"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 9 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-180f43ccc655",
+      "table": "s_pop_dopa_hdc",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "ประชากร",
+        "name": "ประชากรสัญชาติไทย PERSON เทียบกับฐานทะเบียนราษฏร์"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "target",
+            "result1",
+            "result2",
+            "result3",
+            "result4",
+            "result5"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 6 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-7c717c78ad28",
+      "table": "s_pop_sex_age_moph",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "ประชากร",
+        "name": "ประชากร<font color=red>ทะเบียนราษฎร์</font> จำแนกรายอายุและเพศ"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "MALE_AGE0",
+            "FEMALE_AGE0",
+            "MALE_AGE1",
+            "FEMALE_AGE1",
+            "MALE_AGE2",
+            "FEMALE_AGE2",
+            "MALE_AGE3",
+            "FEMALE_AGE3",
+            "MALE_AGE4",
+            "FEMALE_AGE4",
+            "MALE_AGE5",
+            "FEMALE_AGE5",
+            "MALE_AGE6",
+            "FEMALE_AGE6",
+            "MALE_AGE7",
+            "FEMALE_AGE7",
+            "MALE_AGE8",
+            "FEMALE_AGE8",
+            "MALE_AGE9",
+            "FEMALE_AGE9",
+            "MALE_AGE10",
+            "FEMALE_AGE10",
+            "MALE_AGE11",
+            "FEMALE_AGE11",
+            "MALE_AGE12",
+            "FEMALE_AGE12",
+            "MALE_AGE13",
+            "FEMALE_AGE13",
+            "MALE_AGE14",
+            "FEMALE_AGE14",
+            "MALE_AGE15",
+            "FEMALE_AGE15",
+            "MALE_AGE16",
+            "FEMALE_AGE16",
+            "MALE_AGE17",
+            "FEMALE_AGE17",
+            "MALE_AGE18",
+            "FEMALE_AGE18",
+            "MALE_AGE19",
+            "FEMALE_AGE19",
+            "MALE_AGE20",
+            "FEMALE_AGE20",
+            "MALE_AGE21",
+            "FEMALE_AGE21",
+            "MALE_AGE22",
+            "FEMALE_AGE22",
+            "MALE_AGE23",
+            "FEMALE_AGE23",
+            "MALE_AGE24",
+            "FEMALE_AGE24",
+            "MALE_AGE25",
+            "FEMALE_AGE25",
+            "MALE_AGE26",
+            "FEMALE_AGE26",
+            "MALE_AGE27",
+            "FEMALE_AGE27",
+            "MALE_AGE28",
+            "FEMALE_AGE28",
+            "MALE_AGE29",
+            "FEMALE_AGE29",
+            "MALE_AGE30",
+            "FEMALE_AGE30",
+            "MALE_AGE31",
+            "FEMALE_AGE31",
+            "MALE_AGE32",
+            "FEMALE_AGE32",
+            "MALE_AGE33",
+            "FEMALE_AGE33",
+            "MALE_AGE34",
+            "FEMALE_AGE34",
+            "MALE_AGE35",
+            "FEMALE_AGE35",
+            "MALE_AGE36",
+            "FEMALE_AGE36",
+            "MALE_AGE37",
+            "FEMALE_AGE37",
+            "MALE_AGE38",
+            "FEMALE_AGE38",
+            "MALE_AGE39",
+            "FEMALE_AGE39",
+            "MALE_AGE40",
+            "FEMALE_AGE40",
+            "MALE_AGE41",
+            "FEMALE_AGE41",
+            "MALE_AGE42",
+            "FEMALE_AGE42",
+            "MALE_AGE43",
+            "FEMALE_AGE43",
+            "MALE_AGE44",
+            "FEMALE_AGE44",
+            "MALE_AGE45",
+            "FEMALE_AGE45",
+            "MALE_AGE46",
+            "FEMALE_AGE46",
+            "MALE_AGE47",
+            "FEMALE_AGE47",
+            "MALE_AGE48",
+            "FEMALE_AGE48",
+            "MALE_AGE49",
+            "FEMALE_AGE49",
+            "MALE_AGE50",
+            "FEMALE_AGE50",
+            "MALE_AGE51",
+            "FEMALE_AGE51",
+            "MALE_AGE52",
+            "FEMALE_AGE52",
+            "MALE_AGE53",
+            "FEMALE_AGE53",
+            "MALE_AGE54",
+            "FEMALE_AGE54",
+            "MALE_AGE55",
+            "FEMALE_AGE55",
+            "MALE_AGE56",
+            "FEMALE_AGE56",
+            "MALE_AGE57",
+            "FEMALE_AGE57",
+            "MALE_AGE58",
+            "FEMALE_AGE58",
+            "MALE_AGE59",
+            "FEMALE_AGE59",
+            "MALE_AGE60",
+            "FEMALE_AGE60",
+            "MALE_AGE61",
+            "FEMALE_AGE61",
+            "MALE_AGE62",
+            "FEMALE_AGE62",
+            "MALE_AGE63",
+            "FEMALE_AGE63",
+            "MALE_AGE64",
+            "FEMALE_AGE64",
+            "MALE_AGE65",
+            "FEMALE_AGE65",
+            "MALE_AGE66",
+            "FEMALE_AGE66",
+            "MALE_AGE67",
+            "FEMALE_AGE67",
+            "MALE_AGE68",
+            "FEMALE_AGE68",
+            "MALE_AGE69",
+            "FEMALE_AGE69",
+            "MALE_AGE70",
+            "FEMALE_AGE70",
+            "MALE_AGE71",
+            "FEMALE_AGE71",
+            "MALE_AGE72",
+            "FEMALE_AGE72",
+            "MALE_AGE73",
+            "FEMALE_AGE73",
+            "MALE_AGE74",
+            "FEMALE_AGE74",
+            "MALE_AGE75",
+            "FEMALE_AGE75",
+            "MALE_AGE76",
+            "FEMALE_AGE76",
+            "MALE_AGE77",
+            "FEMALE_AGE77",
+            "MALE_AGE78",
+            "FEMALE_AGE78",
+            "MALE_AGE79",
+            "FEMALE_AGE79",
+            "MALE_AGE80",
+            "FEMALE_AGE80",
+            "MALE_AGE81",
+            "FEMALE_AGE81",
+            "MALE_AGE82",
+            "FEMALE_AGE82",
+            "MALE_AGE83",
+            "FEMALE_AGE83",
+            "MALE_AGE84",
+            "FEMALE_AGE84",
+            "MALE_AGE85",
+            "FEMALE_AGE85",
+            "MALE_AGE86",
+            "FEMALE_AGE86",
+            "MALE_AGE87",
+            "FEMALE_AGE87",
+            "MALE_AGE88",
+            "FEMALE_AGE88",
+            "MALE_AGE89",
+            "FEMALE_AGE89",
+            "MALE_AGE90",
+            "FEMALE_AGE90",
+            "MALE_AGE91",
+            "FEMALE_AGE91",
+            "MALE_AGE92",
+            "FEMALE_AGE92",
+            "MALE_AGE93",
+            "FEMALE_AGE93",
+            "MALE_AGE94",
+            "FEMALE_AGE94",
+            "MALE_AGE95",
+            "FEMALE_AGE95",
+            "MALE_AGE96",
+            "FEMALE_AGE96",
+            "MALE_AGE97",
+            "FEMALE_AGE97",
+            "MALE_AGE98",
+            "FEMALE_AGE98",
+            "MALE_AGE99",
+            "FEMALE_AGE99",
+            "MALE_AGE100",
+            "FEMALE_AGE100",
+            "MALE_AGEM100",
+            "FEMALE_AGEM100",
+            "MALE_TDOB",
+            "FEMALE_TDOB",
+            "MALE_TOTAL",
+            "FEMALE_TOTAL",
+            "TOTAL",
+            "MALE_OTHER_NAT",
+            "FEMALE_OTHER_NAT",
+            "MALE_MOVE",
+            "FEMALE_MOVE",
+            "MALE_XHOUSE",
+            "FEMALE_XHOUSE"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 215 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-adf46807571a",
+      "table": "s_persontype",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "ประชากร",
+        "name": "ประชากรแยกตามหน่วยบริการและชนิดการอยู่อาศัย TYPEAREA"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "type1",
+            "type2",
+            "type3",
+            "type4",
+            "type5",
+            "type1c",
+            "type2c",
+            "type3c",
+            "type4c",
+            "type5c"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 10 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-4ef51426a92b",
+      "table": "s_school3",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "โรงเรียนและนักเรียน",
+        "name": "จำนวนนักเรียนสำหรับงานอนามัยโรงเรียน รายชั้นปี จำแนก ชาย/หญิง"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "m1c100",
+            "m1c111",
+            "m1c112",
+            "m1c113",
+            "m1c121",
+            "m1c122",
+            "m1c123",
+            "m1c124",
+            "m1c125",
+            "m1c126",
+            "m1c131",
+            "m1c132",
+            "m1c133",
+            "f1c100",
+            "f1c111",
+            "f1c112",
+            "f1c113",
+            "f1c121",
+            "f1c122",
+            "f1c123",
+            "f1c124",
+            "f1c125",
+            "f1c126",
+            "f1c131",
+            "f1c132",
+            "f1c133",
+            "m2c100",
+            "m2c111",
+            "m2c112",
+            "m2c113",
+            "m2c121",
+            "m2c122",
+            "m2c123",
+            "m2c124",
+            "m2c125",
+            "m2c126",
+            "m2c131",
+            "m2c132",
+            "m2c133",
+            "f2c100",
+            "f2c111",
+            "f2c112",
+            "f2c113",
+            "f2c121",
+            "f2c122",
+            "f2c123",
+            "f2c124",
+            "f2c125",
+            "f2c126",
+            "f2c131",
+            "f2c132",
+            "f2c133"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 52 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-34a7d4fc2e75",
+      "table": "s_school3",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "โรงเรียนและนักเรียน",
+        "name": "จำนวนนักเรียนสำหรับงานอนามัยโรงเรียน รายชั้นปี จำแนก ชาย/หญิง (ตามรหัสโรงเรียน)"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "m1c100",
+            "m1c111",
+            "m1c112",
+            "m1c113",
+            "m1c121",
+            "m1c122",
+            "m1c123",
+            "m1c124",
+            "m1c125",
+            "m1c126",
+            "m1c131",
+            "m1c132",
+            "m1c133",
+            "f1c100",
+            "f1c111",
+            "f1c112",
+            "f1c113",
+            "f1c121",
+            "f1c122",
+            "f1c123",
+            "f1c124",
+            "f1c125",
+            "f1c126",
+            "f1c131",
+            "f1c132",
+            "f1c133",
+            "m2c100",
+            "m2c111",
+            "m2c112",
+            "m2c113",
+            "m2c121",
+            "m2c122",
+            "m2c123",
+            "m2c124",
+            "m2c125",
+            "m2c126",
+            "m2c131",
+            "m2c132",
+            "m2c133",
+            "f2c100",
+            "f2c111",
+            "f2c112",
+            "f2c113",
+            "f2c121",
+            "f2c122",
+            "f2c123",
+            "f2c124",
+            "f2c125",
+            "f2c126",
+            "f2c131",
+            "f2c132",
+            "f2c133"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 52 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-e991dbc17372",
+      "table": "s_school2",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "โรงเรียนและนักเรียน",
+        "name": "จำนวนนักเรียน จำแนกตามโรงเรียน/สถานศึกษา ประเภท และสังกัด"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "semester1",
+            "semester2"
+          ],
+          "denominator": []
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "total",
+          "label": "จำนวนรวม",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "total",
+      "notes": "auto-generated · rule=count · 2 measure field(s)"
+    },
+    {
+      "schemaVersion": 1,
+      "reportKey": "rk-1bfca733dcf9",
+      "table": "s_school4",
+      "menu": {
+        "main": "ข้อมูลทั่วไป",
+        "sub": "โรงเรียนและนักเรียน",
+        "name": "ร้อยละของโรงเรียน/สถานศึกษาตามงานอนามัยโรงเรียน ที่เชื่อมโยงข้อมูลหน่วยบริการสาธารณสุขเรียบร้อยแล้ว"
+      },
+      "rowFilter": [],
+      "dimensions": {
+        "unit": "hospcode",
+        "year": "b_year",
+        "area": "areacode",
+        "date": "date_com"
+      },
+      "periods": [
+        {
+          "id": "all",
+          "label": "ทั้งปี",
+          "numerator": [
+            "result"
+          ],
+          "denominator": [
+            "target"
+          ]
+        }
+      ],
+      "numerator": {
+        "aggregate": "sum"
+      },
+      "denominator": {
+        "aggregate": "sum"
+      },
+      "kpis": [
+        {
+          "id": "rate",
+          "label": "ร้อยละของเป้าหมาย",
+          "expr": "num / den * 100",
+          "unit": "%",
+          "decimals": 1,
+          "direction": "higher_better",
+          "target": 100
+        },
+        {
+          "id": "result",
+          "label": "ผลงาน (ตัวตั้ง)",
+          "expr": "num",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "higher_better"
+        },
+        {
+          "id": "target",
+          "label": "เป้าหมาย (ตัวหาร)",
+          "expr": "den",
+          "unit": "count",
+          "decimals": 0,
+          "direction": "neutral"
+        }
+      ],
+      "primaryKpi": "rate",
+      "notes": "auto-generated · rule=result/target · 2 measure field(s)"
+    }
+  ]
 }

@@ -20,15 +20,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MASTER_CSV = ROOT / "opendata_master_table.csv"
+MASTER_CSV = ROOT / "opendata_master_table_version2.csv"
 UNITS_CSV = ROOT / "h_office_cup_li.csv"
 CATALOG_JSON = ROOT / "config" / "catalog.json"
 UNITS_JSON = ROOT / "config" / "units.json"
 
-MAIN_COL = "หมวดหมู่หลัก"
-SUB_COL = "หมวดหมู่ย่อย"
-TABLE_COL = "ชื่อรายงาน (English)"  # this column actually holds the tableName
-NAME_TH_COL = "ชื่อรายงาน (ไทย)"
+MAIN_COL = "main_report_name"
+SUB_COL = "category_name"
+TABLE_COL = "source_table"  # tableName / report table identifier
+NAME_TH_COL = "report_name"
 CAT_ID_COL = "cat_id"
 REPORT_ID_COL = "report_id"
 MAIN_REPORT_ID_COL = "main_report_id"

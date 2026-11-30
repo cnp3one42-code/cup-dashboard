@@ -164,13 +164,14 @@ export async function getMeta(): Promise<Meta> {
 }
 
 export type SchemaList = {
-  reports: Array<{ reportKey: string; table: string; ok: boolean }>
+  reports: Array<{ reportKey: string; table: string; ok: boolean; tableExists: boolean | null }>
 }
 
 export type OverviewReport = {
   reportKey: string
   name: string
   category: string
+  sub: string
   primaryKpi: string
   label: string
   unit: string
