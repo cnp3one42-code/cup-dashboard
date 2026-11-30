@@ -159,8 +159,11 @@ def build(table: str, cols: list[tuple[str, str]], measures: list[str]) -> tuple
         return periods, kpis, "rate", "pos/neg"
 
     # ---- R3: counts only ---------------------------------------------------
+    # ใช้ 'ตระกูล' คอลัมน์เดียว (ยอดรวม) ไม่บวกทุกคอลัมน์ เพราะตารางมักมีทั้ง
+    # ยอดรวมและคอลัมน์แจกแจง (mg + mg1..mg12) ซึ่งบวกกันจะซ้ำซ้อน
+    fields = count_family(measures)
     if not quarter_groups:
-        periods = [{"id": "all", "label": "ทั้งปี", "numerator": measures, "denominator": []}]
+        periods = [{"id": "all", "label": "ทั้งปี", "numerator": fields, "denominator": []}]
     else:
         periods = [
             {"id": f"q{q}", "label": f"ไตรมาส {q}", "numerator": fields, "denominator": []}
@@ -226,8 +229,30 @@ RATE_LIMIT = 300.0   # % — above this a percentage KPI is implausible
 RATIO_LIMIT = 10_000.0  # % — above this even a ratio is implausible (scale mismatch)
 
 
+def count_family(measures: list[str]) -> list[str]:
+    """เลือก 'ตระกูล' คอลัมน์เดียวที่แทนยอดรวมจริง (กันการบวกคอลัมน์ที่ซ้ำกัน).
+
+    ตัวอย่างที่ต้องกัน: s_ddd5 มี `mg` (ยอดรวม) + `mg1..mg12` (รายเดือน)
+    ถ้าบวกทั้งหมดจะได้ประมาณสองเท่าของความจริง
+    """
+    families = [
+        r"^total(_|$|\d)",
+        r"^sum(_|$|\d)",
+        r"^(cnt|count)(_|$|\d)",
+        r"^qty(_|$|\d)",
+        r"^num(_|$|\d)",
+    ]
+    for pattern in families:
+        fam = [m for m in measures if re.match(pattern, m, re.I) and not QUARTER.match(m)]
+        if fam:
+            return fam
+    plain = [m for m in measures if not QUARTER.match(m)]
+    return plain[:1] if plain else measures[:1]
+
+
 def count_schema(measures: list[str]) -> tuple[list, list, str, str]:
-    periods = [{"id": "all", "label": "ทั้งปี", "numerator": measures, "denominator": []}]
+    fields = count_family(measures)
+    periods = [{"id": "all", "label": "ทั้งปี", "numerator": fields, "denominator": []}]
     kpis = [
         {"id": "total", "label": "จำนวนรวม", "expr": "num", "unit": "count",
          "decimals": 0, "direction": "neutral"},

@@ -2,32 +2,33 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import OverviewChart from './OverviewChart'
 import OverviewGauge from './OverviewGauge'
 import TrendChart from './TrendChart'
-import GaugeDrill, { groupUnit, groupValue, type GaugeNode } from './GaugeDrill'
+import GaugeDrill, { UNIT_LABEL, aggregateReports, nodeAggregate, type Bucket, type GaugeNode } from './GaugeDrill'
 import { getCatalog, getHealth, getMe, getMeta, getOverview, getRaw, getSchemas, postLogin, postLogout, postQuery, type AuthMe, type Catalog, type CatalogReport, type KpiValue, type Meta, type OverviewReport, type OverviewResult, type QueryResult, type RawResult } from './api'
 
 // สร้างต้นไม้เกจ์ หมวดใหญ่ → หมวดย่อย จาก catalog + ค่ารายงาน (กรองปี+หน่วยแล้ว)
 function buildGaugeTree(catalog: Catalog, reports: OverviewReport[], selected: Set<string>): GaugeNode[] {
+  const keysOf = (sub: { reports?: CatalogReport[] }) =>
+    (sub.reports ?? []).map((r) => r.reportKey).filter((k): k is string => typeof k === 'string' && k.length > 0)
+
   return (catalog.menu ?? []).map((main) => {
     const mainName = main.main ?? ''
     const subs: GaugeNode[] = (main.subs ?? []).map((sub) => {
       const subName = sub.sub ?? ''
       const avail = reports.filter((r) => r.category === mainName && r.sub === subName)
+      const keys = keysOf(sub)
       return {
         key: `${mainName}::${subName}`,
         name: subName,
-        value: groupValue(avail, selected),
-        unit: groupUnit(avail.filter((r) => selected.has(r.reportKey))),
-        selectedCount: avail.filter((r) => selected.has(r.reportKey)).length,
+        agg: nodeAggregate(avail, selected, keys.filter((k) => selected.has(k)).length),
         children: [],
       }
     })
     const mainAvail = reports.filter((r) => r.category === mainName)
+    const mainKeys = (main.subs ?? []).flatMap((sub) => keysOf(sub))
     return {
       key: mainName,
       name: mainName,
-      value: groupValue(mainAvail, selected),
-      unit: groupUnit(mainAvail.filter((r) => selected.has(r.reportKey))),
-      selectedCount: mainAvail.filter((r) => selected.has(r.reportKey)).length,
+      agg: nodeAggregate(mainAvail, selected, mainKeys.filter((k) => selected.has(k)).length),
       children: subs,
     }
   })
@@ -400,32 +401,27 @@ export default function App() {
       .catch(() => setOverview(null))
   }, [year, selectedUnits, allUnitCodes])
 
-  // -------- ค่าเกจ์หลัก: เฉลี่ยเฉพาะรายงานหน่วยเดียวกัน (% ก่อน แล้วค่อย count/ratio)
+  // -------- ค่าเกจ์หลัก: เฉพาะตัวชี้วัดที่เป็นอัตรา (%/ratio) เท่านั้นที่เฉลี่ยได้
+  //          รายงานหน่วยนับ (count) แสดงเป็นรายการแยก ไม่บวกข้ามรายงาน
   const selReports = (overview?.reports ?? []).filter((r) => selected.has(r.reportKey))
-  const pctReports = selReports.filter((r) => r.unit === '%' && typeof r.value === 'number')
-  const countReports = selReports.filter((r) => r.unit !== '%' && typeof r.value === 'number')
-  const activeGroup = pctReports.length > 0 ? pctReports : countReports
-  const topUnit = activeGroup.length > 0 ? (activeGroup[0].unit ?? '%') : '%'
-  const topValue =
-    activeGroup.length === 0
-      ? 0
-      : Math.round((activeGroup.reduce((a, r) => a + (r.value as number), 0) / activeGroup.length) * 100) / 100
-  const mixedNote =
-    pctReports.length > 0 && countReports.length > 0 ? ` · อีก ${countReports.length} รายงานเป็นจำนวนนับ` : ''
-  const topTitle =
-    selected.size === 0
-      ? 'ไม่เลือกรายงาน'
-      : selected.size === allSelectableKeys.length && allSelectableKeys.length > 1
-        ? 'ผลงานรวมทุกหมวดหมู่'
-        : `รายงานที่เลือก (${selected.size})`
-  const topSubtitle =
-    selected.size === 0
-      ? 'กรุณาเลือกรายงานจากรายการด้านบน'
-      : activeGroup.length === 0
-        ? 'รายงานที่เลือกยังไม่มีข้อมูลในปีนี้'
-        : activeGroup.length === 1
-          ? activeGroup[0].name + mixedNote
-          : `เฉลี่ย ${activeGroup.length} รายงาน${mixedNote}`
+  const topAgg = aggregateReports(selReports, selected.size)
+  const countReports = selReports
+    .filter((r) => (r.unit || 'count') === 'count' && typeof r.value === 'number')
+    .sort((a, b) => (b.value as number) - (a.value as number))
+  const pctBucket = topAgg.buckets.find((b) => b.unit === '%') ?? null
+  const ratioBucket = topAgg.buckets.find((b) => b.unit === 'ratio') ?? null
+  const hiddenTitles: Record<string, string> = {
+    '%': 'ร้อยละเฉลี่ยของตัวชี้วัดที่เลือก',
+    ratio: 'อัตราส่วนเฉลี่ยของตัวชี้วัดที่เลือก',
+  }
+  const gaugeSubtitle = (b: Bucket): string => {
+    if (b.count === 1) {
+      const one = selReports.find((r) => (r.unit || 'count') === b.unit)
+      return one ? one.name : ''
+    }
+    return `เฉลี่ย ${b.count} ตัวชี้วัด`
+  }
+  const noValueCount = selected.size - selReports.length
 
   const gaugeTree = useMemo(
     () => buildGaugeTree(catalog ?? {}, overview?.reports ?? [], selected),
@@ -779,7 +775,7 @@ export default function App() {
             {selectedUnits.size}/{allUnitCodes.length}
           </strong>{' '}
           · เลือกแล้ว <strong>{selected.size}</strong> รายงาน
-          {selected.size > 0 && activeGroup.length === 0 && <span className="warn"> · รายงานที่เลือกยังไม่มีข้อมูลในปีนี้</span>}
+          {noValueCount > 0 && <span className="warn"> · อีก {noValueCount} รายงานยังไม่มีข้อมูลในปีนี้</span>}
         </p>
         {selected.size > 0 && (
           <div className="tag-list">
@@ -804,18 +800,70 @@ export default function App() {
         <div className="step-head">
           <span className="step-badge">ภาพรวม</span>
           <h2>เกจ์ผลงาน</h2>
-          <span className="hint">เฉลี่ยจากรายงานที่เลือก · ปี {overview?.year ?? year ?? '–'}</span>
+          <span className="hint">ร้อยละ/อัตราส่วนใช้ค่าเฉลี่ย · รายงานหน่วยนับแสดงแยกรายการ (ไม่รวมยอด) · ปี {overview?.year ?? year ?? '–'}</span>
         </div>
-        <div className="card">
-          <OverviewGauge
-            title={topTitle}
-            subtitle={topSubtitle}
-            value={topValue}
-            footer={`ปี ${overview?.year ?? '–'} · ${selected.size} รายงาน · ${selectedUnits.size}/${allUnitCodes.length} หน่วย`}
-            height={320}
-            unit={topUnit}
-          />
-        </div>
+        {selected.size === 0 && (
+          <div className="card">
+            <OverviewGauge
+              title="ไม่เลือกรายงาน"
+              subtitle="กรุณาเลือกรายงานจากรายการด้านบน"
+              value={null}
+              footer={`ปี ${overview?.year ?? '–'}`}
+              height={320}
+            />
+          </div>
+        )}
+
+        {selected.size > 0 && topAgg.buckets.length === 0 && countReports.length === 0 && (
+          <div className="card">
+            <OverviewGauge
+              title={`รายงานที่เลือก (${selected.size})`}
+              subtitle="รายงานที่เลือกยังไม่มีข้อมูลในปีนี้"
+              value={null}
+              footer={`ปี ${overview?.year ?? '–'} · ${selected.size} รายงาน`}
+              height={320}
+            />
+          </div>
+        )}
+
+        {(pctBucket || ratioBucket) && (
+          <div className={`gauge-grid top-gauges ${topAgg.buckets.length === 1 ? 'single' : ''}`}>
+            {[pctBucket, ratioBucket].filter((b): b is Bucket => b !== null).map((b) => (
+              <div className="card" key={b.unit}>
+                <OverviewGauge
+                  title={hiddenTitles[b.unit] ?? UNIT_LABEL[b.unit] ?? b.unit}
+                  subtitle={gaugeSubtitle(b)}
+                  value={b.value}
+                  unit={b.unit}
+                  footer={`ปี ${overview?.year ?? '–'} · ${b.count} ตัวชี้วัด · ${selectedUnits.size}/${allUnitCodes.length} หน่วย`}
+                  height={320}
+                />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {countReports.length > 0 && (
+          <div className="card count-panel">
+            <div className="count-head">
+              <h3>รายงานหน่วยนับ ({countReports.length})</h3>
+              <span className="hint">
+                ตัวชี้วัดคนละเรื่องกัน จึงแสดงแยกรายงาน ไม่รวมยอดข้ามรายงาน
+              </span>
+            </div>
+            <div className="count-list">
+              {countReports.map((r) => (
+                <div className="count-row" key={r.reportKey}>
+                  <span className="count-name" title={r.name}>
+                    {r.name}
+                  </span>
+                  <strong className="count-value">{(r.value as number).toLocaleString('th-TH')}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {gaugeTree.length > 0 && (
           <GaugeDrill nodes={gaugeTree} expanded={expanded} onToggle={toggleNode} activeReport={selReports[0] ?? null} />
         )}
@@ -829,7 +877,10 @@ export default function App() {
         {!result && !loading && !queryError && <div className="card empty">เลือกรายงานจากรายการด้านบนเพื่อดูภาพรวม</div>}
         <div className="disclaimer">
           <p>
-            หมายเหตุ: Overall คำนวณจากหน่วยบริการในขอบเขต CUP ลี้ทั้ง {result?.scope.units ?? '15'} หน่วยที่มีข้อมูล ·
+            หมายเหตุ: เกจ์แสดงเฉพาะตัวชี้วัดที่เป็นอัตรา (ร้อยละ/อัตราส่วน) โดยใช้ค่าเฉลี่ยของรายงานที่เลือก ·
+            รายงานหน่วยนับ (จำนวนคน/ครั้ง/มูลค่า) แสดงแยกรายการด้านบน เพราะเป็นตัวชี้วัดคนละเรื่องกัน
+            การบวกหรือเฉลี่ยข้ามรายงานจะทำให้ค่าผิดความหมาย ·
+            Overall คำนวณจากหน่วยบริการในขอบเขต CUP ลี้ทั้ง {result?.scope.units ?? '15'} หน่วยที่มีข้อมูล ·
             ไม่ใช่การเทียบกับ HDC · ปี 2570 เป็นปีงบประมาณที่ยังไม่ครบ
           </p>
         </div>

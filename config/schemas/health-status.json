@@ -23,18 +23,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "inscl_all",
-            "visit_all",
-            "inscl1",
-            "inscl_visit1",
-            "inscl2",
-            "inscl_visit2",
-            "inscl3",
-            "inscl_visit3",
-            "inscl4",
-            "inscl_visit4",
-            "inscl5",
-            "inscl_visit5"
+            "inscl_all"
           ],
           "denominator": []
         }
@@ -143,8 +132,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode298",
-            "result"
+            "groupcode298"
           ],
           "denominator": []
         }
@@ -189,8 +177,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode298",
-            "result"
+            "groupcode298"
           ],
           "denominator": []
         }
@@ -235,8 +222,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode298",
-            "result"
+            "groupcode298"
           ],
           "denominator": []
         }
@@ -281,8 +267,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode298",
-            "result"
+            "groupcode298"
           ],
           "denominator": []
         }
@@ -327,24 +312,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_group2",
-            "result_group2",
-            "pop_group3",
-            "result_group3",
-            "pop_group4",
-            "result_group4",
-            "pop_group2_1",
-            "result_group2_1",
-            "pop_group2_2",
-            "result_group2_2",
-            "pop_group3_1",
-            "result_group3_1",
-            "pop_group3_2",
-            "result_group3_2",
-            "pop_group4_1",
-            "result_group4_1",
-            "pop_group4_2",
-            "result_group4_2"
+            "pop_group2"
           ],
           "denominator": []
         }
@@ -453,8 +421,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode",
-            "result"
+            "groupcode"
           ],
           "denominator": []
         }
@@ -563,8 +530,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode298",
-            "result"
+            "groupcode298"
           ],
           "denominator": []
         }
@@ -673,219 +639,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "diag_main",
-            "w_01_m",
-            "w_01_z",
-            "w_01_y",
-            "w_01_zy",
-            "w_02_m",
-            "w_02_z",
-            "w_02_y",
-            "w_02_zy",
-            "w_03_m",
-            "w_03_z",
-            "w_03_y",
-            "w_03_zy",
-            "w_04_m",
-            "w_04_z",
-            "w_04_y",
-            "w_04_zy",
-            "w_05_m",
-            "w_05_z",
-            "w_05_y",
-            "w_05_zy",
-            "w_06_m",
-            "w_06_z",
-            "w_06_y",
-            "w_06_zy",
-            "w_07_m",
-            "w_07_z",
-            "w_07_y",
-            "w_07_zy",
-            "w_08_m",
-            "w_08_z",
-            "w_08_y",
-            "w_08_zy",
-            "w_09_m",
-            "w_09_z",
-            "w_09_y",
-            "w_09_zy",
-            "w_10_m",
-            "w_10_z",
-            "w_10_y",
-            "w_10_zy",
-            "w_11_m",
-            "w_11_z",
-            "w_11_y",
-            "w_11_zy",
-            "w_12_m",
-            "w_12_z",
-            "w_12_y",
-            "w_12_zy",
-            "w_13_m",
-            "w_13_z",
-            "w_13_y",
-            "w_13_zy",
-            "w_14_m",
-            "w_14_z",
-            "w_14_y",
-            "w_14_zy",
-            "w_15_m",
-            "w_15_z",
-            "w_15_y",
-            "w_15_zy",
-            "w_16_m",
-            "w_16_z",
-            "w_16_y",
-            "w_16_zy",
-            "w_17_m",
-            "w_17_z",
-            "w_17_y",
-            "w_17_zy",
-            "w_18_m",
-            "w_18_z",
-            "w_18_y",
-            "w_18_zy",
-            "w_19_m",
-            "w_19_z",
-            "w_19_y",
-            "w_19_zy",
-            "w_20_m",
-            "w_20_z",
-            "w_20_y",
-            "w_20_zy",
-            "w_21_m",
-            "w_21_z",
-            "w_21_y",
-            "w_21_zy",
-            "w_22_m",
-            "w_22_z",
-            "w_22_y",
-            "w_22_zy",
-            "w_23_m",
-            "w_23_z",
-            "w_23_y",
-            "w_23_zy",
-            "w_24_m",
-            "w_24_z",
-            "w_24_y",
-            "w_24_zy",
-            "w_25_m",
-            "w_25_z",
-            "w_25_y",
-            "w_25_zy",
-            "w_26_m",
-            "w_26_z",
-            "w_26_y",
-            "w_26_zy",
-            "w_27_m",
-            "w_27_z",
-            "w_27_y",
-            "w_27_zy",
-            "w_28_m",
-            "w_28_z",
-            "w_28_y",
-            "w_28_zy",
-            "w_29_m",
-            "w_29_z",
-            "w_29_y",
-            "w_29_zy",
-            "w_30_m",
-            "w_30_z",
-            "w_30_y",
-            "w_30_zy",
-            "w_31_m",
-            "w_31_z",
-            "w_31_y",
-            "w_31_zy",
-            "w_32_m",
-            "w_32_z",
-            "w_32_y",
-            "w_32_zy",
-            "w_33_m",
-            "w_33_z",
-            "w_33_y",
-            "w_33_zy",
-            "w_34_m",
-            "w_34_z",
-            "w_34_y",
-            "w_34_zy",
-            "w_35_m",
-            "w_35_z",
-            "w_35_y",
-            "w_35_zy",
-            "w_36_m",
-            "w_36_z",
-            "w_36_y",
-            "w_36_zy",
-            "w_37_m",
-            "w_37_z",
-            "w_37_y",
-            "w_37_zy",
-            "w_38_m",
-            "w_38_z",
-            "w_38_y",
-            "w_38_zy",
-            "w_39_m",
-            "w_39_z",
-            "w_39_y",
-            "w_39_zy",
-            "w_40_m",
-            "w_40_z",
-            "w_40_y",
-            "w_40_zy",
-            "w_41_m",
-            "w_41_z",
-            "w_41_y",
-            "w_41_zy",
-            "w_42_m",
-            "w_42_z",
-            "w_42_y",
-            "w_42_zy",
-            "w_43_m",
-            "w_43_z",
-            "w_43_y",
-            "w_43_zy",
-            "w_44_m",
-            "w_44_z",
-            "w_44_y",
-            "w_44_zy",
-            "w_45_m",
-            "w_45_z",
-            "w_45_y",
-            "w_45_zy",
-            "w_46_m",
-            "w_46_z",
-            "w_46_y",
-            "w_46_zy",
-            "w_47_m",
-            "w_47_z",
-            "w_47_y",
-            "w_47_zy",
-            "w_48_m",
-            "w_48_z",
-            "w_48_y",
-            "w_48_zy",
-            "w_49_m",
-            "w_49_z",
-            "w_49_y",
-            "w_49_zy",
-            "w_50_m",
-            "w_50_z",
-            "w_50_y",
-            "w_50_zy",
-            "w_51_m",
-            "w_51_z",
-            "w_51_y",
-            "w_51_zy",
-            "w_52_m",
-            "w_52_z",
-            "w_52_y",
-            "w_52_zy",
-            "w_53_m",
-            "w_53_z",
-            "w_53_y",
-            "w_53_zy"
+            "diag_main"
           ],
           "denominator": []
         }
@@ -930,219 +684,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "diag_main",
-            "w_01_m",
-            "w_01_z",
-            "w_01_y",
-            "w_01_zy",
-            "w_02_m",
-            "w_02_z",
-            "w_02_y",
-            "w_02_zy",
-            "w_03_m",
-            "w_03_z",
-            "w_03_y",
-            "w_03_zy",
-            "w_04_m",
-            "w_04_z",
-            "w_04_y",
-            "w_04_zy",
-            "w_05_m",
-            "w_05_z",
-            "w_05_y",
-            "w_05_zy",
-            "w_06_m",
-            "w_06_z",
-            "w_06_y",
-            "w_06_zy",
-            "w_07_m",
-            "w_07_z",
-            "w_07_y",
-            "w_07_zy",
-            "w_08_m",
-            "w_08_z",
-            "w_08_y",
-            "w_08_zy",
-            "w_09_m",
-            "w_09_z",
-            "w_09_y",
-            "w_09_zy",
-            "w_10_m",
-            "w_10_z",
-            "w_10_y",
-            "w_10_zy",
-            "w_11_m",
-            "w_11_z",
-            "w_11_y",
-            "w_11_zy",
-            "w_12_m",
-            "w_12_z",
-            "w_12_y",
-            "w_12_zy",
-            "w_13_m",
-            "w_13_z",
-            "w_13_y",
-            "w_13_zy",
-            "w_14_m",
-            "w_14_z",
-            "w_14_y",
-            "w_14_zy",
-            "w_15_m",
-            "w_15_z",
-            "w_15_y",
-            "w_15_zy",
-            "w_16_m",
-            "w_16_z",
-            "w_16_y",
-            "w_16_zy",
-            "w_17_m",
-            "w_17_z",
-            "w_17_y",
-            "w_17_zy",
-            "w_18_m",
-            "w_18_z",
-            "w_18_y",
-            "w_18_zy",
-            "w_19_m",
-            "w_19_z",
-            "w_19_y",
-            "w_19_zy",
-            "w_20_m",
-            "w_20_z",
-            "w_20_y",
-            "w_20_zy",
-            "w_21_m",
-            "w_21_z",
-            "w_21_y",
-            "w_21_zy",
-            "w_22_m",
-            "w_22_z",
-            "w_22_y",
-            "w_22_zy",
-            "w_23_m",
-            "w_23_z",
-            "w_23_y",
-            "w_23_zy",
-            "w_24_m",
-            "w_24_z",
-            "w_24_y",
-            "w_24_zy",
-            "w_25_m",
-            "w_25_z",
-            "w_25_y",
-            "w_25_zy",
-            "w_26_m",
-            "w_26_z",
-            "w_26_y",
-            "w_26_zy",
-            "w_27_m",
-            "w_27_z",
-            "w_27_y",
-            "w_27_zy",
-            "w_28_m",
-            "w_28_z",
-            "w_28_y",
-            "w_28_zy",
-            "w_29_m",
-            "w_29_z",
-            "w_29_y",
-            "w_29_zy",
-            "w_30_m",
-            "w_30_z",
-            "w_30_y",
-            "w_30_zy",
-            "w_31_m",
-            "w_31_z",
-            "w_31_y",
-            "w_31_zy",
-            "w_32_m",
-            "w_32_z",
-            "w_32_y",
-            "w_32_zy",
-            "w_33_m",
-            "w_33_z",
-            "w_33_y",
-            "w_33_zy",
-            "w_34_m",
-            "w_34_z",
-            "w_34_y",
-            "w_34_zy",
-            "w_35_m",
-            "w_35_z",
-            "w_35_y",
-            "w_35_zy",
-            "w_36_m",
-            "w_36_z",
-            "w_36_y",
-            "w_36_zy",
-            "w_37_m",
-            "w_37_z",
-            "w_37_y",
-            "w_37_zy",
-            "w_38_m",
-            "w_38_z",
-            "w_38_y",
-            "w_38_zy",
-            "w_39_m",
-            "w_39_z",
-            "w_39_y",
-            "w_39_zy",
-            "w_40_m",
-            "w_40_z",
-            "w_40_y",
-            "w_40_zy",
-            "w_41_m",
-            "w_41_z",
-            "w_41_y",
-            "w_41_zy",
-            "w_42_m",
-            "w_42_z",
-            "w_42_y",
-            "w_42_zy",
-            "w_43_m",
-            "w_43_z",
-            "w_43_y",
-            "w_43_zy",
-            "w_44_m",
-            "w_44_z",
-            "w_44_y",
-            "w_44_zy",
-            "w_45_m",
-            "w_45_z",
-            "w_45_y",
-            "w_45_zy",
-            "w_46_m",
-            "w_46_z",
-            "w_46_y",
-            "w_46_zy",
-            "w_47_m",
-            "w_47_z",
-            "w_47_y",
-            "w_47_zy",
-            "w_48_m",
-            "w_48_z",
-            "w_48_y",
-            "w_48_zy",
-            "w_49_m",
-            "w_49_z",
-            "w_49_y",
-            "w_49_zy",
-            "w_50_m",
-            "w_50_z",
-            "w_50_y",
-            "w_50_zy",
-            "w_51_m",
-            "w_51_z",
-            "w_51_y",
-            "w_51_zy",
-            "w_52_m",
-            "w_52_z",
-            "w_52_y",
-            "w_52_zy",
-            "w_53_m",
-            "w_53_z",
-            "w_53_y",
-            "w_53_zy"
+            "diag_main"
           ],
           "denominator": []
         }
@@ -1187,219 +729,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "diag_main",
-            "w_01_m",
-            "w_01_z",
-            "w_01_y",
-            "w_01_zy",
-            "w_02_m",
-            "w_02_z",
-            "w_02_y",
-            "w_02_zy",
-            "w_03_m",
-            "w_03_z",
-            "w_03_y",
-            "w_03_zy",
-            "w_04_m",
-            "w_04_z",
-            "w_04_y",
-            "w_04_zy",
-            "w_05_m",
-            "w_05_z",
-            "w_05_y",
-            "w_05_zy",
-            "w_06_m",
-            "w_06_z",
-            "w_06_y",
-            "w_06_zy",
-            "w_07_m",
-            "w_07_z",
-            "w_07_y",
-            "w_07_zy",
-            "w_08_m",
-            "w_08_z",
-            "w_08_y",
-            "w_08_zy",
-            "w_09_m",
-            "w_09_z",
-            "w_09_y",
-            "w_09_zy",
-            "w_10_m",
-            "w_10_z",
-            "w_10_y",
-            "w_10_zy",
-            "w_11_m",
-            "w_11_z",
-            "w_11_y",
-            "w_11_zy",
-            "w_12_m",
-            "w_12_z",
-            "w_12_y",
-            "w_12_zy",
-            "w_13_m",
-            "w_13_z",
-            "w_13_y",
-            "w_13_zy",
-            "w_14_m",
-            "w_14_z",
-            "w_14_y",
-            "w_14_zy",
-            "w_15_m",
-            "w_15_z",
-            "w_15_y",
-            "w_15_zy",
-            "w_16_m",
-            "w_16_z",
-            "w_16_y",
-            "w_16_zy",
-            "w_17_m",
-            "w_17_z",
-            "w_17_y",
-            "w_17_zy",
-            "w_18_m",
-            "w_18_z",
-            "w_18_y",
-            "w_18_zy",
-            "w_19_m",
-            "w_19_z",
-            "w_19_y",
-            "w_19_zy",
-            "w_20_m",
-            "w_20_z",
-            "w_20_y",
-            "w_20_zy",
-            "w_21_m",
-            "w_21_z",
-            "w_21_y",
-            "w_21_zy",
-            "w_22_m",
-            "w_22_z",
-            "w_22_y",
-            "w_22_zy",
-            "w_23_m",
-            "w_23_z",
-            "w_23_y",
-            "w_23_zy",
-            "w_24_m",
-            "w_24_z",
-            "w_24_y",
-            "w_24_zy",
-            "w_25_m",
-            "w_25_z",
-            "w_25_y",
-            "w_25_zy",
-            "w_26_m",
-            "w_26_z",
-            "w_26_y",
-            "w_26_zy",
-            "w_27_m",
-            "w_27_z",
-            "w_27_y",
-            "w_27_zy",
-            "w_28_m",
-            "w_28_z",
-            "w_28_y",
-            "w_28_zy",
-            "w_29_m",
-            "w_29_z",
-            "w_29_y",
-            "w_29_zy",
-            "w_30_m",
-            "w_30_z",
-            "w_30_y",
-            "w_30_zy",
-            "w_31_m",
-            "w_31_z",
-            "w_31_y",
-            "w_31_zy",
-            "w_32_m",
-            "w_32_z",
-            "w_32_y",
-            "w_32_zy",
-            "w_33_m",
-            "w_33_z",
-            "w_33_y",
-            "w_33_zy",
-            "w_34_m",
-            "w_34_z",
-            "w_34_y",
-            "w_34_zy",
-            "w_35_m",
-            "w_35_z",
-            "w_35_y",
-            "w_35_zy",
-            "w_36_m",
-            "w_36_z",
-            "w_36_y",
-            "w_36_zy",
-            "w_37_m",
-            "w_37_z",
-            "w_37_y",
-            "w_37_zy",
-            "w_38_m",
-            "w_38_z",
-            "w_38_y",
-            "w_38_zy",
-            "w_39_m",
-            "w_39_z",
-            "w_39_y",
-            "w_39_zy",
-            "w_40_m",
-            "w_40_z",
-            "w_40_y",
-            "w_40_zy",
-            "w_41_m",
-            "w_41_z",
-            "w_41_y",
-            "w_41_zy",
-            "w_42_m",
-            "w_42_z",
-            "w_42_y",
-            "w_42_zy",
-            "w_43_m",
-            "w_43_z",
-            "w_43_y",
-            "w_43_zy",
-            "w_44_m",
-            "w_44_z",
-            "w_44_y",
-            "w_44_zy",
-            "w_45_m",
-            "w_45_z",
-            "w_45_y",
-            "w_45_zy",
-            "w_46_m",
-            "w_46_z",
-            "w_46_y",
-            "w_46_zy",
-            "w_47_m",
-            "w_47_z",
-            "w_47_y",
-            "w_47_zy",
-            "w_48_m",
-            "w_48_z",
-            "w_48_y",
-            "w_48_zy",
-            "w_49_m",
-            "w_49_z",
-            "w_49_y",
-            "w_49_zy",
-            "w_50_m",
-            "w_50_z",
-            "w_50_y",
-            "w_50_zy",
-            "w_51_m",
-            "w_51_z",
-            "w_51_y",
-            "w_51_zy",
-            "w_52_m",
-            "w_52_z",
-            "w_52_y",
-            "w_52_zy",
-            "w_53_m",
-            "w_53_z",
-            "w_53_y",
-            "w_53_zy"
+            "diag_main"
           ],
           "denominator": []
         }
@@ -1444,219 +774,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "diag_main",
-            "w_01_m",
-            "w_01_z",
-            "w_01_y",
-            "w_01_zy",
-            "w_02_m",
-            "w_02_z",
-            "w_02_y",
-            "w_02_zy",
-            "w_03_m",
-            "w_03_z",
-            "w_03_y",
-            "w_03_zy",
-            "w_04_m",
-            "w_04_z",
-            "w_04_y",
-            "w_04_zy",
-            "w_05_m",
-            "w_05_z",
-            "w_05_y",
-            "w_05_zy",
-            "w_06_m",
-            "w_06_z",
-            "w_06_y",
-            "w_06_zy",
-            "w_07_m",
-            "w_07_z",
-            "w_07_y",
-            "w_07_zy",
-            "w_08_m",
-            "w_08_z",
-            "w_08_y",
-            "w_08_zy",
-            "w_09_m",
-            "w_09_z",
-            "w_09_y",
-            "w_09_zy",
-            "w_10_m",
-            "w_10_z",
-            "w_10_y",
-            "w_10_zy",
-            "w_11_m",
-            "w_11_z",
-            "w_11_y",
-            "w_11_zy",
-            "w_12_m",
-            "w_12_z",
-            "w_12_y",
-            "w_12_zy",
-            "w_13_m",
-            "w_13_z",
-            "w_13_y",
-            "w_13_zy",
-            "w_14_m",
-            "w_14_z",
-            "w_14_y",
-            "w_14_zy",
-            "w_15_m",
-            "w_15_z",
-            "w_15_y",
-            "w_15_zy",
-            "w_16_m",
-            "w_16_z",
-            "w_16_y",
-            "w_16_zy",
-            "w_17_m",
-            "w_17_z",
-            "w_17_y",
-            "w_17_zy",
-            "w_18_m",
-            "w_18_z",
-            "w_18_y",
-            "w_18_zy",
-            "w_19_m",
-            "w_19_z",
-            "w_19_y",
-            "w_19_zy",
-            "w_20_m",
-            "w_20_z",
-            "w_20_y",
-            "w_20_zy",
-            "w_21_m",
-            "w_21_z",
-            "w_21_y",
-            "w_21_zy",
-            "w_22_m",
-            "w_22_z",
-            "w_22_y",
-            "w_22_zy",
-            "w_23_m",
-            "w_23_z",
-            "w_23_y",
-            "w_23_zy",
-            "w_24_m",
-            "w_24_z",
-            "w_24_y",
-            "w_24_zy",
-            "w_25_m",
-            "w_25_z",
-            "w_25_y",
-            "w_25_zy",
-            "w_26_m",
-            "w_26_z",
-            "w_26_y",
-            "w_26_zy",
-            "w_27_m",
-            "w_27_z",
-            "w_27_y",
-            "w_27_zy",
-            "w_28_m",
-            "w_28_z",
-            "w_28_y",
-            "w_28_zy",
-            "w_29_m",
-            "w_29_z",
-            "w_29_y",
-            "w_29_zy",
-            "w_30_m",
-            "w_30_z",
-            "w_30_y",
-            "w_30_zy",
-            "w_31_m",
-            "w_31_z",
-            "w_31_y",
-            "w_31_zy",
-            "w_32_m",
-            "w_32_z",
-            "w_32_y",
-            "w_32_zy",
-            "w_33_m",
-            "w_33_z",
-            "w_33_y",
-            "w_33_zy",
-            "w_34_m",
-            "w_34_z",
-            "w_34_y",
-            "w_34_zy",
-            "w_35_m",
-            "w_35_z",
-            "w_35_y",
-            "w_35_zy",
-            "w_36_m",
-            "w_36_z",
-            "w_36_y",
-            "w_36_zy",
-            "w_37_m",
-            "w_37_z",
-            "w_37_y",
-            "w_37_zy",
-            "w_38_m",
-            "w_38_z",
-            "w_38_y",
-            "w_38_zy",
-            "w_39_m",
-            "w_39_z",
-            "w_39_y",
-            "w_39_zy",
-            "w_40_m",
-            "w_40_z",
-            "w_40_y",
-            "w_40_zy",
-            "w_41_m",
-            "w_41_z",
-            "w_41_y",
-            "w_41_zy",
-            "w_42_m",
-            "w_42_z",
-            "w_42_y",
-            "w_42_zy",
-            "w_43_m",
-            "w_43_z",
-            "w_43_y",
-            "w_43_zy",
-            "w_44_m",
-            "w_44_z",
-            "w_44_y",
-            "w_44_zy",
-            "w_45_m",
-            "w_45_z",
-            "w_45_y",
-            "w_45_zy",
-            "w_46_m",
-            "w_46_z",
-            "w_46_y",
-            "w_46_zy",
-            "w_47_m",
-            "w_47_z",
-            "w_47_y",
-            "w_47_zy",
-            "w_48_m",
-            "w_48_z",
-            "w_48_y",
-            "w_48_zy",
-            "w_49_m",
-            "w_49_z",
-            "w_49_y",
-            "w_49_zy",
-            "w_50_m",
-            "w_50_z",
-            "w_50_y",
-            "w_50_zy",
-            "w_51_m",
-            "w_51_z",
-            "w_51_y",
-            "w_51_zy",
-            "w_52_m",
-            "w_52_z",
-            "w_52_y",
-            "w_52_zy",
-            "w_53_m",
-            "w_53_z",
-            "w_53_y",
-            "w_53_zy"
+            "diag_main"
           ],
           "denominator": []
         }
@@ -1701,112 +819,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "group_id",
-            "sub_group_id",
-            "sex1_1",
-            "sex2_1",
-            "sex1_2",
-            "sex2_2",
-            "sex1_3",
-            "sex2_3",
-            "sex1_4",
-            "sex2_4",
-            "sex1_5",
-            "sex2_5",
-            "sex1_6",
-            "sex2_6",
-            "sex1_7",
-            "sex2_7",
-            "sex1_8",
-            "sex2_8",
-            "sex1_9",
-            "sex2_9",
-            "sex1_10",
-            "sex2_10",
-            "sex1_11",
-            "sex2_11",
-            "sex1_12",
-            "sex2_12",
-            "sex1_13",
-            "sex2_13",
-            "sex1_14",
-            "sex2_14",
-            "sex1_15",
-            "sex2_15",
-            "sex1_16",
-            "sex2_16",
-            "sex1_17",
-            "sex2_17",
-            "sex1_18",
-            "sex2_18",
-            "sex1_19",
-            "sex2_19",
-            "sex1_20",
-            "sex2_20",
-            "sex1_21",
-            "sex2_21",
-            "sex1_22",
-            "sex2_22",
-            "sex1_23",
-            "sex2_23",
-            "sex1_24",
-            "sex2_24",
-            "sex1_25",
-            "sex2_25",
-            "sex1_26",
-            "sex2_26",
-            "sex1_27",
-            "sex2_27",
-            "sex1_28",
-            "sex2_28",
-            "sex1_29",
-            "sex2_29",
-            "sex1_30",
-            "sex2_30",
-            "sex1_31",
-            "sex2_31",
-            "sex1_32",
-            "sex2_32",
-            "sex1_33",
-            "sex2_33",
-            "sex1_34",
-            "sex2_34",
-            "sex1_35",
-            "sex2_35",
-            "sex1_36",
-            "sex2_36",
-            "sex1_37",
-            "sex2_37",
-            "sex1_38",
-            "sex2_38",
-            "sex1_39",
-            "sex2_39",
-            "sex1_40",
-            "sex2_40",
-            "sex1_41",
-            "sex2_41",
-            "sex1_42",
-            "sex2_42",
-            "sex1_43",
-            "sex2_43",
-            "sex1_44",
-            "sex2_44",
-            "sex1_45",
-            "sex2_45",
-            "sex1_46",
-            "sex2_46",
-            "sex1_47",
-            "sex2_47",
-            "sex1_48",
-            "sex2_48",
-            "sex1_49",
-            "sex2_49",
-            "sex1_50",
-            "sex2_50",
-            "sex1_51",
-            "sex2_51",
-            "sex1_52",
-            "sex2_52"
+            "group_id"
           ],
           "denominator": []
         }
@@ -1851,20 +864,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "disease_group_id",
-            "disease_sub_group_id",
-            "m1",
-            "m2",
-            "m3",
-            "m4",
-            "m5",
-            "m6",
-            "m7",
-            "m8",
-            "m9",
-            "m10",
-            "m11",
-            "m12"
+            "disease_group_id"
           ],
           "denominator": []
         }
@@ -1909,12 +909,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "group_id",
-            "sub_group_id",
-            "r1_1",
-            "r1_2",
-            "r2_1",
-            "r2_2"
+            "group_id"
           ],
           "denominator": []
         }
@@ -1959,19 +954,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "r1_1",
-            "r1_2",
-            "r1_3",
-            "r1_4",
-            "r1_5",
-            "r1_6",
-            "r1_7",
-            "r2_1",
-            "r2_2",
-            "r3",
-            "r4",
-            "r5",
-            "r6"
+            "r1_1"
           ],
           "denominator": []
         }
@@ -2592,16 +1575,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_group1",
-            "result_group1",
-            "pop_group2",
-            "result_group2",
-            "pop_group3",
-            "result_group3",
-            "pop_group4",
-            "result_group4",
-            "pop_group5",
-            "result_group5"
+            "pop_group1"
           ],
           "denominator": []
         }
@@ -2646,16 +1620,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_group1",
-            "result_group1",
-            "pop_group2",
-            "result_group2",
-            "pop_group3",
-            "result_group3",
-            "pop_group4",
-            "result_group4",
-            "pop_group5",
-            "result_group5"
+            "pop_group1"
           ],
           "denominator": []
         }
@@ -2700,16 +1665,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_group1",
-            "result_group1",
-            "pop_group2",
-            "result_group2",
-            "pop_group3",
-            "result_group3",
-            "pop_group4",
-            "result_group4",
-            "pop_group5",
-            "result_group5"
+            "pop_group1"
           ],
           "denominator": []
         }
@@ -2754,16 +1710,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pt_group1",
-            "death_group1",
-            "pt_group2",
-            "death_group2",
-            "pt_group3",
-            "death_group3",
-            "pt_group4",
-            "death_group4",
-            "pt_group5",
-            "death_group5"
+            "pt_group1"
           ],
           "denominator": []
         }
@@ -2808,16 +1755,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_group1",
-            "result_group1",
-            "pop_group2",
-            "result_group2",
-            "pop_group3",
-            "result_group3",
-            "pop_group4",
-            "result_group4",
-            "pop_group5",
-            "result_group5"
+            "pop_group1"
           ],
           "denominator": []
         }
@@ -2862,16 +1800,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_group1",
-            "result_group1",
-            "pop_group2",
-            "result_group2",
-            "pop_group3",
-            "result_group3",
-            "pop_group4",
-            "result_group4",
-            "pop_group5",
-            "result_group5"
+            "pop_group1"
           ],
           "denominator": []
         }
@@ -2916,16 +1845,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pt_group1",
-            "death_group1",
-            "pt_group2",
-            "death_group2",
-            "pt_group3",
-            "death_group3",
-            "pt_group4",
-            "death_group4",
-            "pt_group5",
-            "death_group5"
+            "pt_group1"
           ],
           "denominator": []
         }
@@ -3034,16 +1954,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_group1",
-            "result_group1",
-            "pop_group2",
-            "result_group2",
-            "pop_group3",
-            "result_group3",
-            "pop_group4",
-            "result_group4",
-            "pop_group5",
-            "result_group5"
+            "pop_group1"
           ],
           "denominator": []
         }
@@ -3088,16 +1999,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_group1",
-            "result_group1",
-            "pop_group2",
-            "result_group2",
-            "pop_group3",
-            "result_group3",
-            "pop_group4",
-            "result_group4",
-            "pop_group5",
-            "result_group5"
+            "pop_group1"
           ],
           "denominator": []
         }
@@ -3142,16 +2044,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pt_group1",
-            "death_group1",
-            "pt_group2",
-            "death_group2",
-            "pt_group3",
-            "death_group3",
-            "pt_group4",
-            "death_group4",
-            "pt_group5",
-            "death_group5"
+            "pt_group1"
           ],
           "denominator": []
         }
@@ -3196,16 +2089,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_group1",
-            "result_group1",
-            "pop_group2",
-            "result_group2",
-            "pop_group3",
-            "result_group3",
-            "pop_group4",
-            "result_group4",
-            "pop_group5",
-            "result_group5"
+            "pop_group1"
           ],
           "denominator": []
         }
@@ -3250,16 +2134,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pt_group1",
-            "death_group1",
-            "pt_group2",
-            "death_group2",
-            "pt_group3",
-            "death_group3",
-            "pt_group4",
-            "death_group4",
-            "pt_group5",
-            "death_group5"
+            "pt_group1"
           ],
           "denominator": []
         }
@@ -3368,16 +2243,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_group1",
-            "result_group1",
-            "pop_group2",
-            "result_group2",
-            "pop_group3",
-            "result_group3",
-            "pop_group4",
-            "result_group4",
-            "pop_group5",
-            "result_group5"
+            "pop_group1"
           ],
           "denominator": []
         }
@@ -3614,16 +2480,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pt_group1",
-            "death_group1",
-            "pt_group2",
-            "death_group2",
-            "pt_group3",
-            "death_group3",
-            "pt_group4",
-            "death_group4",
-            "pt_group5",
-            "death_group5"
+            "pt_group1"
           ],
           "denominator": []
         }
@@ -3796,11 +2653,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "result1",
-            "result2",
-            "result3",
-            "result4"
+            "total"
           ],
           "denominator": []
         }
@@ -3845,15 +2698,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "result1",
-            "result2",
-            "result3",
-            "result4",
-            "result5",
-            "result6",
-            "result7",
-            "result8"
+            "total"
           ],
           "denominator": []
         }
@@ -3898,21 +2743,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "result1",
-            "result2",
-            "result3",
-            "result4",
-            "result1_0",
-            "result1_1",
-            "result1_2",
-            "result1_null",
-            "result4_1",
-            "result4_2",
-            "result4_3",
-            "result4_4",
-            "result4_5",
-            "result4_6"
+            "total"
           ],
           "denominator": []
         }
@@ -3957,18 +2788,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "confirm_tb1",
-            "clinical_tb1",
-            "extra_tb1",
-            "confirm_tb2",
-            "clinical_tb2",
-            "extra_tb2",
-            "confirm_tb3",
-            "clinical_tb3",
-            "extra_tb3",
-            "confirm_tb4",
-            "clinical_tb4",
-            "extra_tb4"
+            "confirm_tb1"
           ],
           "denominator": []
         }
@@ -4013,18 +2833,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "confirm_tb1",
-            "clinical_tb1",
-            "extra_tb1",
-            "confirm_tb2",
-            "clinical_tb2",
-            "extra_tb2",
-            "confirm_tb3",
-            "clinical_tb3",
-            "extra_tb3",
-            "confirm_tb4",
-            "clinical_tb4",
-            "extra_tb4"
+            "confirm_tb1"
           ],
           "denominator": []
         }
@@ -4069,30 +2878,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "male_g1_t1",
-            "female_g1_t1",
-            "other_g1_t1",
-            "male_g2_t1",
-            "female_g2_t1",
-            "other_g2_t1",
-            "male_g1_t2",
-            "female_g1_t2",
-            "other_g1_t2",
-            "male_g2_t2",
-            "female_g2_t2",
-            "other_g2_t2",
-            "male_g1_t3",
-            "female_g1_t3",
-            "other_g1_t3",
-            "male_g2_t3",
-            "female_g2_t3",
-            "other_g2_t3",
-            "male_g1_t4",
-            "female_g1_t4",
-            "other_g1_t4",
-            "male_g2_t4",
-            "female_g2_t4",
-            "other_g2_t4"
+            "male_g1_t1"
           ],
           "denominator": []
         }
@@ -4137,30 +2923,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "male_g1_t1",
-            "female_g1_t1",
-            "other_g1_t1",
-            "male_g2_t1",
-            "female_g2_t1",
-            "other_g2_t1",
-            "male_g1_t2",
-            "female_g1_t2",
-            "other_g1_t2",
-            "male_g2_t2",
-            "female_g2_t2",
-            "other_g2_t2",
-            "male_g1_t3",
-            "female_g1_t3",
-            "other_g1_t3",
-            "male_g2_t3",
-            "female_g2_t3",
-            "other_g2_t3",
-            "male_g1_t4",
-            "female_g1_t4",
-            "other_g1_t4",
-            "male_g2_t4",
-            "female_g2_t4",
-            "other_g2_t4"
+            "male_g1_t1"
           ],
           "denominator": []
         }
@@ -4205,32 +2968,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result_10",
-            "result_11",
-            "result_12",
-            "result_01",
-            "result_02",
-            "result_03",
-            "result_04",
-            "result_05",
-            "result_06",
-            "result_07",
-            "result_08",
-            "result_09",
-            "result1",
-            "result1_10",
-            "result1_11",
-            "result1_12",
-            "result1_01",
-            "result1_02",
-            "result1_03",
-            "result1_04",
-            "result1_05",
-            "result1_06",
-            "result1_07",
-            "result1_08",
-            "result1_09"
+            "result"
           ],
           "denominator": []
         }
@@ -4275,8 +3013,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode298",
-            "result"
+            "groupcode298"
           ],
           "denominator": []
         }
@@ -4385,8 +3122,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode",
-            "result"
+            "groupcode"
           ],
           "denominator": []
         }
@@ -4431,8 +3167,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode298",
-            "result"
+            "groupcode298"
           ],
           "denominator": []
         }
@@ -4541,28 +3276,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "f120",
-            "f121",
-            "f122",
-            "f123",
-            "f124",
-            "f125",
-            "f126",
-            "f127",
-            "f128",
-            "f129",
-            "totalv",
-            "f120v",
-            "f121v",
-            "f122v",
-            "f123v",
-            "f124v",
-            "f125v",
-            "f126v",
-            "f127v",
-            "f128v",
-            "f129v"
+            "total"
           ],
           "denominator": []
         }
@@ -4607,28 +3321,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "f120",
-            "f121",
-            "f122",
-            "f123",
-            "f124",
-            "f125",
-            "f126",
-            "f127",
-            "f128",
-            "f129",
-            "totalv",
-            "f120v",
-            "f121v",
-            "f122v",
-            "f123v",
-            "f124v",
-            "f125v",
-            "f126v",
-            "f127v",
-            "f128v",
-            "f129v"
+            "total"
           ],
           "denominator": []
         }
@@ -4718,8 +3411,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode298",
-            "result"
+            "groupcode298"
           ],
           "denominator": []
         }
@@ -4764,8 +3456,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode",
-            "result"
+            "groupcode"
           ],
           "denominator": []
         }
@@ -4810,32 +3501,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result_10",
-            "result_11",
-            "result_12",
-            "result_01",
-            "result_02",
-            "result_03",
-            "result_04",
-            "result_05",
-            "result_06",
-            "result_07",
-            "result_08",
-            "result_09",
-            "result1",
-            "result1_10",
-            "result1_11",
-            "result1_12",
-            "result1_01",
-            "result1_02",
-            "result1_03",
-            "result1_04",
-            "result1_05",
-            "result1_06",
-            "result1_07",
-            "result1_08",
-            "result1_09"
+            "result"
           ],
           "denominator": []
         }
@@ -4880,28 +3546,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "f120",
-            "f121",
-            "f122",
-            "f123",
-            "f124",
-            "f125",
-            "f126",
-            "f127",
-            "f128",
-            "f129",
-            "totalv",
-            "f120v",
-            "f121v",
-            "f122v",
-            "f123v",
-            "f124v",
-            "f125v",
-            "f126v",
-            "f127v",
-            "f128v",
-            "f129v"
+            "total"
           ],
           "denominator": []
         }
@@ -5010,28 +3655,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "f120",
-            "f121",
-            "f122",
-            "f123",
-            "f124",
-            "f125",
-            "f126",
-            "f127",
-            "f128",
-            "f129",
-            "totalv",
-            "f120v",
-            "f121v",
-            "f122v",
-            "f123v",
-            "f124v",
-            "f125v",
-            "f126v",
-            "f127v",
-            "f128v",
-            "f129v"
+            "total"
           ],
           "denominator": []
         }
@@ -5140,8 +3764,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode298",
-            "result"
+            "groupcode298"
           ],
           "denominator": []
         }
@@ -5186,28 +3809,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_all",
-            "pop_age05",
-            "pop_age612",
-            "pop_age1559",
-            "pop_age60",
-            "death_all",
-            "death_age05",
-            "death_age612",
-            "death_age1559",
-            "death_age60",
-            "ddeath_1",
-            "ddeath_2",
-            "ddeath_3",
-            "ddeath_4",
-            "ddeath_5",
-            "ddeath_6",
-            "ddeath_7",
-            "ddeath_8",
-            "ddeath_9",
-            "ddeath_10",
-            "ddeath_11",
-            "ddeath_12"
+            "pop_all"
           ],
           "denominator": []
         }
@@ -5252,28 +3854,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_all",
-            "pop_age05",
-            "pop_age612",
-            "pop_age1559",
-            "pop_age60",
-            "date_serv_all",
-            "date_serv_age05",
-            "date_serv_age612",
-            "date_serv_age1559",
-            "date_serv_age60",
-            "date_serv_2",
-            "date_serv_3",
-            "date_serv_4",
-            "date_serv_5",
-            "date_serv_6",
-            "date_serv_7",
-            "date_serv_8",
-            "date_serv_9",
-            "date_serv_10",
-            "date_serv_11",
-            "date_serv_12",
-            "date_serv_1"
+            "pop_all"
           ],
           "denominator": []
         }
@@ -5382,16 +3963,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -5500,16 +4072,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -5554,16 +4117,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -5608,30 +4162,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1529",
-            "result1529_0",
-            "result1529_1",
-            "result1529_2",
-            "result1529_3",
-            "result1529_9",
-            "target3044",
-            "result3044_0",
-            "result3044_1",
-            "result3044_2",
-            "result3044_3",
-            "result3044_9",
-            "target4559",
-            "result4559_0",
-            "result4559_1",
-            "result4559_2",
-            "result4559_3",
-            "result4559_9",
-            "target6065",
-            "result6065_0",
-            "result6065_1",
-            "result6065_2",
-            "result6065_3",
-            "result6065_9"
+            "target1529"
           ],
           "denominator": []
         }
@@ -5676,10 +4207,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result_0",
-            "result_1",
-            "result_9"
+            "result"
           ],
           "denominator": []
         }
@@ -5724,26 +4252,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1529",
-            "result1529_0",
-            "result1529_1",
-            "result1529_2",
-            "result1529_9",
-            "target3044",
-            "result3044_0",
-            "result3044_1",
-            "result3044_2",
-            "result3044_9",
-            "target4559",
-            "result4559_0",
-            "result4559_1",
-            "result4559_2",
-            "result4559_9",
-            "target6065",
-            "result6065_0",
-            "result6065_1",
-            "result6065_2",
-            "result6065_9"
+            "target1529"
           ],
           "denominator": []
         }
@@ -5788,18 +4297,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1559",
-            "result1559_0",
-            "result1559_1",
-            "result1559_2",
-            "result1559_3",
-            "result1559_9",
-            "target60",
-            "result60_0",
-            "result60_1",
-            "result60_2",
-            "result60_3",
-            "result60_9"
+            "target1559"
           ],
           "denominator": []
         }
@@ -6164,16 +4662,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -6282,16 +4771,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -6592,18 +5072,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result10",
-            "result11",
-            "result12",
-            "result1",
-            "result2",
-            "result3",
-            "result4",
-            "result5",
-            "result6",
-            "result7",
-            "result8",
-            "result9"
+            "result10"
           ],
           "denominator": []
         }
@@ -6648,16 +5117,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -6702,18 +5162,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result10",
-            "result11",
-            "result12",
-            "result1",
-            "result2",
-            "result3",
-            "result4",
-            "result5",
-            "result6",
-            "result7",
-            "result8",
-            "result9"
+            "result10"
           ],
           "denominator": []
         }
@@ -6822,12 +5271,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result1",
-            "result2",
-            "result3",
-            "result4",
-            "result5"
+            "result"
           ],
           "denominator": []
         }
@@ -6872,16 +5316,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -7054,16 +5489,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -7172,16 +5598,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -7290,12 +5707,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result_0",
-            "result_1",
-            "result_2",
-            "result_3",
-            "result_9"
+            "result"
           ],
           "denominator": []
         }
@@ -7468,16 +5880,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -7586,16 +5989,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -7640,18 +6034,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result10",
-            "result11",
-            "result12",
-            "result1",
-            "result2",
-            "result3",
-            "result4",
-            "result5",
-            "result6",
-            "result7",
-            "result8",
-            "result9"
+            "result10"
           ],
           "denominator": []
         }
@@ -7760,16 +6143,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -7814,16 +6188,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -7996,16 +6361,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -8050,16 +6406,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -8104,16 +6451,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -8158,16 +6496,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -8276,18 +6605,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result10",
-            "result11",
-            "result12",
-            "result1",
-            "result2",
-            "result3",
-            "result4",
-            "result5",
-            "result6",
-            "result7",
-            "result8",
-            "result9"
+            "result10"
           ],
           "denominator": []
         }
@@ -8332,18 +6650,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result10",
-            "result11",
-            "result12",
-            "result1",
-            "result2",
-            "result3",
-            "result4",
-            "result5",
-            "result6",
-            "result7",
-            "result8",
-            "result9"
+            "result10"
           ],
           "denominator": []
         }
@@ -8452,16 +6759,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -8506,16 +6804,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -8624,18 +6913,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result10",
-            "result11",
-            "result12",
-            "result1",
-            "result2",
-            "result3",
-            "result4",
-            "result5",
-            "result6",
-            "result7",
-            "result8",
-            "result9"
+            "result10"
           ],
           "denominator": []
         }
@@ -8872,16 +7150,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -8926,16 +7195,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }
@@ -9236,22 +7496,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1529",
-            "result1529_0",
-            "result1529_1",
-            "result1529_9",
-            "target3044",
-            "result3044_0",
-            "result3044_1",
-            "result3044_9",
-            "target4559",
-            "result4559_0",
-            "result4559_1",
-            "result4559_9",
-            "target6065",
-            "result6065_0",
-            "result6065_1",
-            "result6065_9"
+            "target1529"
           ],
           "denominator": []
         }
@@ -9296,11 +7541,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result_0",
-            "result_1",
-            "result_2",
-            "result_9"
+            "result"
           ],
           "denominator": []
         }
@@ -9345,12 +7586,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result_0",
-            "result_1",
-            "result_2",
-            "result_3",
-            "result_9"
+            "result"
           ],
           "denominator": []
         }
@@ -9395,16 +7631,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4",
-            "target5",
-            "result5"
+            "target1"
           ],
           "denominator": []
         }

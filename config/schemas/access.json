@@ -23,33 +23,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "nopop",
-            "sumcase",
-            "sumadjrw",
-            "cntm10",
-            "sumadjm10",
-            "cntm11",
-            "sumadjm11",
-            "cntm12",
-            "sumadjm12",
-            "cntm01",
-            "sumadjm01",
-            "cntm02",
-            "sumadjm02",
-            "cntm03",
-            "sumadjm03",
-            "cntm04",
-            "sumadjm04",
-            "cntm05",
-            "sumadjm05",
-            "cntm06",
-            "sumadjm06",
-            "cntm07",
-            "sumadjm07",
-            "cntm08",
-            "sumadjm08",
-            "cntm09",
-            "sumadjm09"
+            "nopop"
           ],
           "denominator": []
         }
@@ -94,18 +68,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "cases",
-            "adjrw",
-            "adjrw0",
-            "in_prov_case",
-            "in_prov_adjrw",
-            "in_prov_adjrw0",
-            "out_prov_case",
-            "out_prov_adjrw",
-            "out_prov_adjrw0",
-            "out_region_case",
-            "out_region_adjrw",
-            "out_region_adjrw0"
+            "cases"
           ],
           "denominator": []
         }
@@ -223,15 +186,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "cases",
-            "adjrw",
-            "adjrw0",
-            "referin",
-            "referin_adjrw0",
-            "referin_adjrw",
-            "los",
-            "price",
-            "price0"
+            "cases"
           ],
           "denominator": []
         }
@@ -276,15 +231,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "cases",
-            "adjrw",
-            "adjrw0",
-            "referin",
-            "referin_adjrw0",
-            "referin_adjrw",
-            "los",
-            "price",
-            "price0"
+            "cases"
           ],
           "denominator": []
         }
@@ -329,15 +276,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "cases",
-            "adjrw",
-            "adjrw0",
-            "referin",
-            "referin_adjrw0",
-            "referin_adjrw",
-            "los",
-            "price",
-            "price0"
+            "cases"
           ],
           "denominator": []
         }
@@ -455,18 +394,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "cases",
-            "adjrw",
-            "adjrw0",
-            "in_prov_case",
-            "in_prov_adjrw",
-            "in_prov_adjrw0",
-            "out_prov_case",
-            "out_prov_adjrw",
-            "out_prov_adjrw0",
-            "out_region_case",
-            "out_region_adjrw",
-            "out_region_adjrw0"
+            "cases"
           ],
           "denominator": []
         }
@@ -511,35 +439,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "sumcase",
-            "sumadjrw",
-            "refcmi",
-            "pctlowcmi",
-            "cntm10",
-            "sumadjm10",
-            "cntm11",
-            "sumadjm11",
-            "cntm12",
-            "sumadjm12",
-            "cntm01",
-            "sumadjm01",
-            "cntm02",
-            "sumadjm02",
-            "cntm03",
-            "sumadjm03",
-            "cntm04",
-            "sumadjm04",
-            "cntm05",
-            "sumadjm05",
-            "cntm06",
-            "sumadjm06",
-            "cntm07",
-            "sumadjm07",
-            "cntm08",
-            "sumadjm08",
-            "cntm09",
-            "sumadjm09",
-            "cntok"
+            "sumcase"
           ],
           "denominator": []
         }
@@ -584,33 +484,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "nopop",
-            "sumcase",
-            "sumadjrw",
-            "cntm10",
-            "sumadjm10",
-            "cntm11",
-            "sumadjm11",
-            "cntm12",
-            "sumadjm12",
-            "cntm01",
-            "sumadjm01",
-            "cntm02",
-            "sumadjm02",
-            "cntm03",
-            "sumadjm03",
-            "cntm04",
-            "sumadjm04",
-            "cntm05",
-            "sumadjm05",
-            "cntm06",
-            "sumadjm06",
-            "cntm07",
-            "sumadjm07",
-            "cntm08",
-            "sumadjm08",
-            "cntm09",
-            "sumadjm09"
+            "nopop"
           ],
           "denominator": []
         }
@@ -655,15 +529,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "cases",
-            "adjrw",
-            "adjrw0",
-            "referin",
-            "referin_adjrw0",
-            "referin_adjrw",
-            "los",
-            "price",
-            "price0"
+            "cases"
           ],
           "denominator": []
         }
@@ -708,15 +574,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "cases",
-            "adjrw",
-            "adjrw0",
-            "referin",
-            "referin_adjrw0",
-            "referin_adjrw",
-            "los",
-            "price",
-            "price0"
+            "cases"
           ],
           "denominator": []
         }
@@ -761,15 +619,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "cases",
-            "adjrw",
-            "adjrw0",
-            "referin",
-            "referin_adjrw0",
-            "referin_adjrw",
-            "los",
-            "price",
-            "price0"
+            "cases"
           ],
           "denominator": []
         }
@@ -814,15 +664,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "smiv",
-            "1b030",
-            "1b031",
-            "1b032",
-            "1b033",
-            "1b036",
-            "1b037",
-            "1b038"
+            "total"
           ],
           "denominator": []
         }
@@ -867,15 +709,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "smiv",
-            "1b030",
-            "1b031",
-            "1b032",
-            "1b033",
-            "1b036",
-            "1b037",
-            "1b038"
+            "total"
           ],
           "denominator": []
         }
@@ -920,15 +754,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "smiv",
-            "1b030",
-            "1b031",
-            "1b032",
-            "1b033",
-            "1b036",
-            "1b037",
-            "1b038"
+            "total"
           ],
           "denominator": []
         }
@@ -973,15 +799,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "smiv",
-            "1b030",
-            "1b031",
-            "1b032",
-            "1b033",
-            "1b036",
-            "1b037",
-            "1b038"
+            "total"
           ],
           "denominator": []
         }
@@ -1026,15 +844,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "smiv",
-            "1b030",
-            "1b031",
-            "1b032",
-            "1b033",
-            "1b036",
-            "1b037",
-            "1b038"
+            "total"
           ],
           "denominator": []
         }
@@ -1079,12 +889,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "bst_icdf",
-            "bst_smiv",
-            "moph_icdf",
-            "moph_smiv",
-            "bst_moph_icdf",
-            "bst_moph_smiv"
+            "bst_icdf"
           ],
           "denominator": []
         }
@@ -1129,15 +934,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "smiv",
-            "1b030",
-            "1b031",
-            "1b032",
-            "1b033",
-            "1b036",
-            "1b037",
-            "1b038"
+            "total"
           ],
           "denominator": []
         }
@@ -1246,167 +1043,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "sex1",
-            "sex2",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09",
-            "age_incorect_all",
-            "age_incorect_all_time",
-            "age0_10_1",
-            "age0_10_1_time",
-            "age10_14_1",
-            "age10_14_1_time",
-            "age15_19_1",
-            "age15_19_1_time",
-            "age20_59_1",
-            "age20_59_1_time",
-            "age60_124_1",
-            "age60_124_1_time",
-            "age_incorect_1",
-            "age_incorect_1_time",
-            "age0_10_2",
-            "age0_10_2_time",
-            "age10_14_2",
-            "age10_14_2_time",
-            "age15_19_2",
-            "age15_19_2_time",
-            "age20_59_2",
-            "age20_59_2_time",
-            "age60_124_2",
-            "age60_124_2_time",
-            "age_incorect_2",
-            "age_incorect_2_time",
-            "age0_10_3",
-            "age0_10_3_time",
-            "age10_14_3",
-            "age10_14_3_time",
-            "age15_19_3",
-            "age15_19_3_time",
-            "age20_59_3",
-            "age20_59_3_time",
-            "age60_124_3",
-            "age60_124_3_time",
-            "age_incorect_3",
-            "age_incorect_3_time",
-            "age0_10_4",
-            "age0_10_4_time",
-            "age10_14_4",
-            "age10_14_4_time",
-            "age15_19_4",
-            "age15_19_4_time",
-            "age20_59_4",
-            "age20_59_4_time",
-            "age60_124_4",
-            "age60_124_4_time",
-            "age_incorect_4",
-            "age_incorect_4_time",
-            "age0_10_5",
-            "age0_10_5_time",
-            "age10_14_5",
-            "age10_14_5_time",
-            "age15_19_5",
-            "age15_19_5_time",
-            "age20_59_5",
-            "age20_59_5_time",
-            "age60_124_5",
-            "age60_124_5_time",
-            "age_incorect_5",
-            "age_incorect_5_time",
-            "age0_10_6",
-            "age0_10_6_time",
-            "age10_14_6",
-            "age10_14_6_time",
-            "age15_19_6",
-            "age15_19_6_time",
-            "age20_59_6",
-            "age20_59_6_time",
-            "age60_124_6",
-            "age60_124_6_time",
-            "age_incorect_6",
-            "age_incorect_6_time",
-            "age0_10_7",
-            "age0_10_7_time",
-            "age10_14_7",
-            "age10_14_7_time",
-            "age15_19_7",
-            "age15_19_7_time",
-            "age20_59_7",
-            "age20_59_7_time",
-            "age60_124_7",
-            "age60_124_7_time",
-            "age_incorect_7",
-            "age_incorect_7_time",
-            "age0_10_8",
-            "age0_10_8_time",
-            "age10_14_8",
-            "age10_14_8_time",
-            "age15_19_8",
-            "age15_19_8_time",
-            "age20_59_8",
-            "age20_59_8_time",
-            "age60_124_8",
-            "age60_124_8_time",
-            "age_incorect_8",
-            "age_incorect_8_time",
-            "age0_10_9",
-            "age0_10_9_time",
-            "age10_14_9",
-            "age10_14_9_time",
-            "age15_19_9",
-            "age15_19_9_time",
-            "age20_59_9",
-            "age20_59_9_time",
-            "age60_124_9",
-            "age60_124_9_time",
-            "age_incorect_9",
-            "age_incorect_9_time",
-            "age0_10_10",
-            "age0_10_10_time",
-            "age10_14_10",
-            "age10_14_10_time",
-            "age15_19_10",
-            "age15_19_10_time",
-            "age20_59_10",
-            "age20_59_10_time",
-            "age60_124_10",
-            "age60_124_10_time",
-            "age_incorect_10",
-            "age_incorect_10_time",
-            "age0_10_11",
-            "age0_10_11_time",
-            "age10_14_11",
-            "age10_14_11_time",
-            "age15_19_11",
-            "age15_19_11_time",
-            "age20_59_11",
-            "age20_59_11_time",
-            "age60_124_11",
-            "age60_124_11_time",
-            "age_incorect_11",
-            "age_incorect_11_time",
-            "age0_10_12",
-            "age0_10_12_time",
-            "age10_14_12",
-            "age10_14_12_time",
-            "age15_19_12",
-            "age15_19_12_time",
-            "age20_59_12",
-            "age20_59_12_time",
-            "age60_124_12",
-            "age60_124_12_time",
-            "age_incorect_12",
-            "age_incorect_12_time"
+            "result"
           ],
           "denominator": []
         }
@@ -1451,12 +1088,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "id_615_collect",
-            "id_615_inyear",
-            "id_615_inyear_time",
-            "id_16_collect",
-            "id_16_inyear",
-            "id_16_inyear_time"
+            "id_615_collect"
           ],
           "denominator": []
         }
@@ -1501,80 +1133,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "b1",
-            "a1",
-            "b_7_0",
-            "a_2_7_0",
-            "a_3_7_0",
-            "a_4_7_0",
-            "b_8_0",
-            "a_2_8_0",
-            "a_3_8_0",
-            "a_4_8_0",
-            "b_9_0",
-            "a_2_9_0",
-            "a_3_9_0",
-            "a_4_9_0",
-            "b_10_0",
-            "a_10_0",
-            "a_2_10_0",
-            "a_3_10_0",
-            "a_4_10_0",
-            "b_11_0",
-            "a_11_0",
-            "a_2_11_0",
-            "a_3_11_0",
-            "a_4_11_0",
-            "b_12_0",
-            "a_12_0",
-            "a_2_12_0",
-            "a_3_12_0",
-            "a_4_12_0",
-            "b_1_1",
-            "a_1_1",
-            "a_2_1_1",
-            "a_3_1_1",
-            "a_4_1_1",
-            "b_2_1",
-            "a_2_1",
-            "a_2_2_1",
-            "a_3_2_1",
-            "a_4_2_1",
-            "b_3_1",
-            "a_3_1",
-            "a_2_3_1",
-            "a_3_3_1",
-            "a_4_3_1",
-            "b_4_1",
-            "a_4_1",
-            "a_2_4_1",
-            "a_3_4_1",
-            "a_4_4_1",
-            "b_5_1",
-            "a_5_1",
-            "a_2_5_1",
-            "a_3_5_1",
-            "a_4_5_1",
-            "b_6_1",
-            "a_6_1",
-            "a_2_6_1",
-            "a_3_6_1",
-            "a_4_6_1",
-            "b_7_1",
-            "a_7_1",
-            "a_2_7_1",
-            "a_3_7_1",
-            "a_4_7_1",
-            "b_8_1",
-            "a_8_1",
-            "a_2_8_1",
-            "a_3_8_1",
-            "a_4_8_1",
-            "b_9_1",
-            "a_9_1",
-            "a_2_9_1",
-            "a_3_9_1",
-            "a_4_9_1"
+            "b1"
           ],
           "denominator": []
         }
@@ -1684,44 +1243,7 @@
           "label": "ทั้งปี",
           "numerator": [
             "total_b",
-            "total_a",
-            "rate",
-            "b_m10",
-            "a_m10",
-            "rate_m10",
-            "b_m11",
-            "a_m11",
-            "rate_m11",
-            "b_m12",
-            "a_m12",
-            "rate_m12",
-            "b_m1",
-            "a_m1",
-            "rate_m1",
-            "b_m2",
-            "a_m2",
-            "rate_m2",
-            "b_m3",
-            "a_m3",
-            "rate_m3",
-            "b_m4",
-            "a_m4",
-            "rate_m4",
-            "b_m5",
-            "a_m5",
-            "rate_m5",
-            "b_m6",
-            "a_m6",
-            "rate_m6",
-            "b_m7",
-            "a_m7",
-            "rate_m7",
-            "b_m8",
-            "a_m8",
-            "rate_m8",
-            "b_m9",
-            "a_m9",
-            "rate_m9"
+            "total_a"
           ],
           "denominator": []
         }
@@ -1766,12 +1288,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop",
-            "target",
-            "result1",
-            "result2",
-            "result3",
-            "result4"
+            "pop"
           ],
           "denominator": []
         }
@@ -1816,12 +1333,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop",
-            "target",
-            "result1",
-            "result2",
-            "result3",
-            "result4"
+            "pop"
           ],
           "denominator": []
         }
@@ -1866,9 +1378,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop",
-            "result1",
-            "result2"
+            "pop"
           ],
           "denominator": []
         }
@@ -1978,50 +1488,7 @@
           "label": "ทั้งปี",
           "numerator": [
             "total_b",
-            "total_a",
-            "rate",
-            "b_m10",
-            "a_m10",
-            "rate_m10",
-            "b_m11",
-            "a_m11",
-            "rate_m11",
-            "b_m12",
-            "a_m12",
-            "rate_m12",
-            "b_m1",
-            "a_m1",
-            "rate_m1",
-            "b_m2",
-            "a_m2",
-            "rate_m2",
-            "b_m3",
-            "a_m3",
-            "rate_m3",
-            "b_m2_1",
-            "a_m2_1",
-            "rate_m2_1",
-            "b_m3_1",
-            "a_m3_1",
-            "rate_m3_1",
-            "b_m4",
-            "a_m4",
-            "rate_m4",
-            "b_m5",
-            "a_m5",
-            "rate_m5",
-            "b_m6",
-            "a_m6",
-            "rate_m6",
-            "b_m7",
-            "a_m7",
-            "rate_m7",
-            "b_m8",
-            "a_m8",
-            "rate_m8",
-            "b_m9",
-            "a_m9",
-            "rate_m9"
+            "total_a"
           ],
           "denominator": []
         }
@@ -2066,12 +1533,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "c_1",
-            "c_2",
-            "c_3",
-            "c_4",
-            "c_5",
-            "time_inyear"
+            "c_1"
           ],
           "denominator": []
         }
@@ -2116,12 +1578,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop",
-            "target",
-            "result1",
-            "result2",
-            "result3",
-            "result4"
+            "pop"
           ],
           "denominator": []
         }
@@ -2166,12 +1623,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop",
-            "target",
-            "result1",
-            "result2",
-            "result3",
-            "result4"
+            "pop"
           ],
           "denominator": []
         }
@@ -2216,19 +1668,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode",
-            "total",
-            "ofc",
-            "sss",
-            "ucs",
-            "nrd",
-            "oth",
-            "v_total",
-            "v_ofc",
-            "v_sss",
-            "v_ucs",
-            "v_nrd",
-            "v_oth"
+            "total"
           ],
           "denominator": []
         }
@@ -2273,16 +1713,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "ts1_all",
-            "ts2_all",
-            "ts1_f00",
-            "ts2_f00",
-            "ts1_f01",
-            "ts2_f01",
-            "ts1_f02",
-            "ts2_f02",
-            "ts1_g311",
-            "ts2_g311"
+            "ts1_all"
           ],
           "denominator": []
         }
@@ -2327,14 +1758,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop",
-            "target",
-            "result1",
-            "result2",
-            "result3",
-            "result4",
-            "result5",
-            "result6"
+            "pop"
           ],
           "denominator": []
         }
@@ -2379,19 +1803,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "groupcode",
-            "total",
-            "ofc",
-            "sss",
-            "ucs",
-            "nrd",
-            "oth",
-            "v_total",
-            "v_ofc",
-            "v_sss",
-            "v_ucs",
-            "v_nrd",
-            "v_oth"
+            "total"
           ],
           "denominator": []
         }
@@ -2436,11 +1848,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop",
-            "target",
-            "result1",
-            "result2",
-            "result3"
+            "pop"
           ],
           "denominator": []
         }
@@ -2485,11 +1893,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop",
-            "target",
-            "result1",
-            "result2",
-            "result3"
+            "pop"
           ],
           "denominator": []
         }
@@ -2535,9 +1939,7 @@
           "label": "ทั้งปี",
           "numerator": [
             "total1",
-            "result1",
-            "total2",
-            "result2"
+            "total2"
           ],
           "denominator": []
         }
@@ -2582,21 +1984,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "sex1",
-            "sex2",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -2769,30 +2157,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target10",
-            "result10",
-            "target11",
-            "result11",
-            "target12",
-            "result12",
-            "target01",
-            "result01",
-            "target02",
-            "result02",
-            "target03",
-            "result03",
-            "target04",
-            "result04",
-            "target05",
-            "result05",
-            "target06",
-            "result06",
-            "target07",
-            "result07",
-            "target08",
-            "result08",
-            "target09",
-            "result09"
+            "target10"
           ],
           "denominator": []
         }
@@ -2901,30 +2266,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target10",
-            "result10",
-            "target11",
-            "result11",
-            "target12",
-            "result12",
-            "target01",
-            "result01",
-            "target02",
-            "result02",
-            "target03",
-            "result03",
-            "target04",
-            "result04",
-            "target05",
-            "result05",
-            "target06",
-            "result06",
-            "target07",
-            "result07",
-            "target08",
-            "result08",
-            "target09",
-            "result09"
+            "target10"
           ],
           "denominator": []
         }
@@ -2969,18 +2311,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "inscl_all",
-            "visit_all",
-            "inscl1",
-            "inscl_visit1",
-            "inscl2",
-            "inscl_visit2",
-            "inscl3",
-            "inscl_visit3",
-            "inscl4",
-            "inscl_visit4",
-            "inscl5",
-            "inscl_visit5"
+            "inscl_all"
           ],
           "denominator": []
         }
@@ -3025,18 +2356,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "inscl_all",
-            "visit_all",
-            "inscl1",
-            "inscl_visit1",
-            "inscl2",
-            "inscl_visit2",
-            "inscl3",
-            "inscl_visit3",
-            "inscl4",
-            "inscl_visit4",
-            "inscl5",
-            "inscl_visit5"
+            "inscl_all"
           ],
           "denominator": []
         }
@@ -3145,54 +2465,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result_pid_opd_inprov1",
-            "result_seq_opd_inprov1",
-            "result_pid_opd_inzone1",
-            "result_seq_opd_inzone1",
-            "result_pid_opd_outzone1",
-            "result_seq_opd_outzone1",
-            "result_pid_ipd_inprov1",
-            "result_seq_ipd_inprov1",
-            "result_pid_ipd_inzone1",
-            "result_seq_ipd_inzone1",
-            "result_pid_ipd_outzone1",
-            "result_seq_ipd_outzone1",
-            "result_pid_opd_inprov2",
-            "result_seq_opd_inprov2",
-            "result_pid_opd_inzone2",
-            "result_seq_opd_inzone2",
-            "result_pid_opd_outzone2",
-            "result_seq_opd_outzone2",
-            "result_pid_ipd_inprov2",
-            "result_seq_ipd_inprov2",
-            "result_pid_ipd_inzone2",
-            "result_seq_ipd_inzone2",
-            "result_pid_ipd_outzone2",
-            "result_seq_ipd_outzone2",
-            "result_pid_opd_inprov3",
-            "result_seq_opd_inprov3",
-            "result_pid_opd_inzone3",
-            "result_seq_opd_inzone3",
-            "result_pid_opd_outzone3",
-            "result_seq_opd_outzone3",
-            "result_pid_ipd_inprov3",
-            "result_seq_ipd_inprov3",
-            "result_pid_ipd_inzone3",
-            "result_seq_ipd_inzone3",
-            "result_pid_ipd_outzone3",
-            "result_seq_ipd_outzone3",
-            "result_pid_opd_inprov4",
-            "result_seq_opd_inprov4",
-            "result_pid_opd_inzone4",
-            "result_seq_opd_inzone4",
-            "result_pid_opd_outzone4",
-            "result_seq_opd_outzone4",
-            "result_pid_ipd_inprov4",
-            "result_seq_ipd_inprov4",
-            "result_pid_ipd_inzone4",
-            "result_seq_ipd_inzone4",
-            "result_pid_ipd_outzone4",
-            "result_seq_ipd_outzone4"
+            "result_pid_opd_inprov1"
           ],
           "denominator": []
         }
@@ -3237,15 +2510,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "visit",
-            "death",
-            "AETYPE7",
-            "AETYPE8",
-            "TRAFFIC1",
-            "TRAFFIC2",
-            "TRAFFIC3",
-            "TRAFFIC8",
-            "TRAFFIC9"
+            "visit"
           ],
           "denominator": []
         }
@@ -3290,19 +2555,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "visit",
-            "death",
-            "VEHICLE1",
-            "VEHICLE2",
-            "VEHICLE3",
-            "VEHICLE4",
-            "VEHICLE5",
-            "VEHICLE6",
-            "VEHICLE7",
-            "VEHICLE8",
-            "VEHICLE9",
-            "VEHICLE98",
-            "VEHICLE99"
+            "visit"
           ],
           "denominator": []
         }
@@ -3347,20 +2600,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "visit",
-            "death",
-            "ALCOHOL1",
-            "ALCOHOL2",
-            "ALCOHOL9",
-            "NACROTIC_DRUG1",
-            "NACROTIC_DRUG2",
-            "NACROTIC_DRUG9",
-            "BELT1",
-            "BELT2",
-            "BELT9",
-            "HELMET1",
-            "HELMET2",
-            "HELMET9"
+            "visit"
           ],
           "denominator": []
         }
@@ -3469,10 +2709,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result1",
-            "result2",
-            "result3",
-            "result4"
+            "result1"
           ],
           "denominator": []
         }
@@ -3518,69 +2755,7 @@
           "label": "ทั้งปี",
           "numerator": [
             "total1",
-            "total2",
-            "d1_1",
-            "d1_2",
-            "d2_1",
-            "d2_2",
-            "d3_1",
-            "d3_2",
-            "d4_1",
-            "d4_2",
-            "d5_1",
-            "d5_2",
-            "d6_1",
-            "d6_2",
-            "d7_1",
-            "d7_2",
-            "d8_1",
-            "d8_2",
-            "d9_1",
-            "d9_2",
-            "d10_1",
-            "d10_2",
-            "d11_1",
-            "d11_2",
-            "d12_1",
-            "d12_2",
-            "d13_1",
-            "d13_2",
-            "d14_1",
-            "d14_2",
-            "d15_1",
-            "d15_2",
-            "d16_1",
-            "d16_2",
-            "d17_1",
-            "d17_2",
-            "d18_1",
-            "d18_2",
-            "d19_1",
-            "d19_2",
-            "d20_1",
-            "d20_2",
-            "d21_1",
-            "d21_2",
-            "d22_1",
-            "d22_2",
-            "d23_1",
-            "d23_2",
-            "d24_1",
-            "d24_2",
-            "d25_1",
-            "d25_2",
-            "d26_1",
-            "d26_2",
-            "d27_1",
-            "d27_2",
-            "d28_1",
-            "d28_2",
-            "d29_1",
-            "d29_2",
-            "d30_1",
-            "d30_2",
-            "d31_1",
-            "d31_2"
+            "total2"
           ],
           "denominator": []
         }
@@ -3625,18 +2800,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "inscl_all",
-            "visit_all",
-            "inscl1",
-            "inscl_visit1",
-            "inscl2",
-            "inscl_visit2",
-            "inscl3",
-            "inscl_visit3",
-            "inscl4",
-            "inscl_visit4",
-            "inscl5",
-            "inscl_visit5"
+            "inscl_all"
           ],
           "denominator": []
         }
@@ -3754,14 +2918,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target1",
-            "result1",
-            "target2",
-            "result2",
-            "target3",
-            "result3",
-            "target4",
-            "result4"
+            "target1"
           ],
           "denominator": []
         }
@@ -3806,27 +2963,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "a08x_3",
-            "a08x_2",
-            "a08x_1",
-            "a084_3",
-            "a084_2",
-            "a084_1",
-            "a09x_3",
-            "a09x_2",
-            "a09x_1",
-            "a090_3",
-            "a090_2",
-            "a090_1",
-            "jx_3",
-            "jx_2",
-            "jx_1",
-            "j101_3",
-            "j101_2",
-            "j101_1",
-            "j189_3",
-            "j189_2",
-            "j189_1"
+            "a08x_3"
           ],
           "denominator": []
         }
@@ -3916,38 +3053,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "total",
-            "d1",
-            "d2",
-            "d3",
-            "d4",
-            "d5",
-            "d6",
-            "d7",
-            "d8",
-            "d9",
-            "d10",
-            "d11",
-            "d12",
-            "d13",
-            "d14",
-            "d15",
-            "d16",
-            "d17",
-            "d18",
-            "d19",
-            "d20",
-            "d21",
-            "d22",
-            "d23",
-            "d24",
-            "d25",
-            "d26",
-            "d27",
-            "d28",
-            "d29",
-            "d30",
-            "d31"
+            "total"
           ],
           "denominator": []
         }
@@ -3992,54 +3098,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result_pid_opd_inprov1",
-            "result_seq_opd_inprov1",
-            "result_pid_opd_inzone1",
-            "result_seq_opd_inzone1",
-            "result_pid_opd_outzone1",
-            "result_seq_opd_outzone1",
-            "result_pid_ipd_inprov1",
-            "result_seq_ipd_inprov1",
-            "result_pid_ipd_inzone1",
-            "result_seq_ipd_inzone1",
-            "result_pid_ipd_outzone1",
-            "result_seq_ipd_outzone1",
-            "result_pid_opd_inprov2",
-            "result_seq_opd_inprov2",
-            "result_pid_opd_inzone2",
-            "result_seq_opd_inzone2",
-            "result_pid_opd_outzone2",
-            "result_seq_opd_outzone2",
-            "result_pid_ipd_inprov2",
-            "result_seq_ipd_inprov2",
-            "result_pid_ipd_inzone2",
-            "result_seq_ipd_inzone2",
-            "result_pid_ipd_outzone2",
-            "result_seq_ipd_outzone2",
-            "result_pid_opd_inprov3",
-            "result_seq_opd_inprov3",
-            "result_pid_opd_inzone3",
-            "result_seq_opd_inzone3",
-            "result_pid_opd_outzone3",
-            "result_seq_opd_outzone3",
-            "result_pid_ipd_inprov3",
-            "result_seq_ipd_inprov3",
-            "result_pid_ipd_inzone3",
-            "result_seq_ipd_inzone3",
-            "result_pid_ipd_outzone3",
-            "result_seq_ipd_outzone3",
-            "result_pid_opd_inprov4",
-            "result_seq_opd_inprov4",
-            "result_pid_opd_inzone4",
-            "result_seq_opd_inzone4",
-            "result_pid_opd_outzone4",
-            "result_seq_opd_outzone4",
-            "result_pid_ipd_inprov4",
-            "result_seq_ipd_inprov4",
-            "result_pid_ipd_inzone4",
-            "result_seq_ipd_inzone4",
-            "result_pid_ipd_outzone4",
-            "result_seq_ipd_outzone4"
+            "result_pid_opd_inprov1"
           ],
           "denominator": []
         }
@@ -4084,16 +3143,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "a",
-            "b",
-            "a1",
-            "a2",
-            "a3",
-            "a4",
-            "b1",
-            "b2",
-            "b3",
-            "b4"
+            "a"
           ],
           "denominator": []
         }
@@ -4138,16 +3188,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "a",
-            "b",
-            "a1",
-            "a2",
-            "a3",
-            "a4",
-            "b1",
-            "b2",
-            "b3",
-            "b4"
+            "a"
           ],
           "denominator": []
         }
@@ -4192,16 +3233,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "a",
-            "b",
-            "a1",
-            "a2",
-            "a3",
-            "a4",
-            "b1",
-            "b2",
-            "b3",
-            "b4"
+            "a"
           ],
           "denominator": []
         }
@@ -4246,16 +3278,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "a",
-            "b",
-            "a1",
-            "a2",
-            "a3",
-            "a4",
-            "b1",
-            "b2",
-            "b3",
-            "b4"
+            "a"
           ],
           "denominator": []
         }
@@ -4300,16 +3323,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "a",
-            "b",
-            "a1",
-            "a2",
-            "a3",
-            "a4",
-            "b1",
-            "b2",
-            "b3",
-            "b4"
+            "a"
           ],
           "denominator": []
         }
@@ -4573,18 +3587,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "mya",
-            "cam",
-            "lao",
-            "vie",
-            "oth",
-            "op_visit",
-            "op_seq",
-            "ip_visit",
-            "ip_an",
-            "price",
-            "actualpay",
-            "fee"
+            "mya"
           ],
           "denominator": []
         }
@@ -4674,54 +3677,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "visit10",
-            "price10",
-            "actualpay10",
-            "fee10",
-            "visit11",
-            "price11",
-            "actualpay11",
-            "fee11",
-            "visit12",
-            "price12",
-            "actualpay12",
-            "fee12",
-            "visit01",
-            "price01",
-            "actualpay01",
-            "fee01",
-            "visit02",
-            "price02",
-            "actualpay02",
-            "fee02",
-            "visit03",
-            "price03",
-            "actualpay03",
-            "fee03",
-            "visit04",
-            "price04",
-            "actualpay04",
-            "fee04",
-            "visit05",
-            "price05",
-            "actualpay05",
-            "fee05",
-            "visit06",
-            "price06",
-            "actualpay06",
-            "fee06",
-            "visit07",
-            "price07",
-            "actualpay07",
-            "fee07",
-            "visit08",
-            "price08",
-            "actualpay08",
-            "fee08",
-            "visit09",
-            "price09",
-            "actualpay09",
-            "fee09"
+            "visit10"
           ],
           "denominator": []
         }
@@ -4766,54 +3722,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "visit10",
-            "price10",
-            "actualpay10",
-            "fee10",
-            "visit11",
-            "price11",
-            "actualpay11",
-            "fee11",
-            "visit12",
-            "price12",
-            "actualpay12",
-            "fee12",
-            "visit01",
-            "price01",
-            "actualpay01",
-            "fee01",
-            "visit02",
-            "price02",
-            "actualpay02",
-            "fee02",
-            "visit03",
-            "price03",
-            "actualpay03",
-            "fee03",
-            "visit04",
-            "price04",
-            "actualpay04",
-            "fee04",
-            "visit05",
-            "price05",
-            "actualpay05",
-            "fee05",
-            "visit06",
-            "price06",
-            "actualpay06",
-            "fee06",
-            "visit07",
-            "price07",
-            "actualpay07",
-            "fee07",
-            "visit08",
-            "price08",
-            "actualpay08",
-            "fee08",
-            "visit09",
-            "price09",
-            "actualpay09",
-            "fee09"
+            "visit10"
           ],
           "denominator": []
         }
@@ -4858,18 +3767,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "visit10",
-            "visit11",
-            "visit12",
-            "visit01",
-            "visit02",
-            "visit03",
-            "visit04",
-            "visit05",
-            "visit06",
-            "visit07",
-            "visit08",
-            "visit09"
+            "visit10"
           ],
           "denominator": []
         }
@@ -4914,18 +3812,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "visit10",
-            "visit11",
-            "visit12",
-            "visit01",
-            "visit02",
-            "visit03",
-            "visit04",
-            "visit05",
-            "visit06",
-            "visit07",
-            "visit08",
-            "visit09"
+            "visit10"
           ],
           "denominator": []
         }
@@ -4970,18 +3857,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "visit10",
-            "visit11",
-            "visit12",
-            "visit01",
-            "visit02",
-            "visit03",
-            "visit04",
-            "visit05",
-            "visit06",
-            "visit07",
-            "visit08",
-            "visit09"
+            "visit10"
           ],
           "denominator": []
         }
@@ -5026,18 +3902,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "visit10",
-            "visit11",
-            "visit12",
-            "visit01",
-            "visit02",
-            "visit03",
-            "visit04",
-            "visit05",
-            "visit06",
-            "visit07",
-            "visit08",
-            "visit09"
+            "visit10"
           ],
           "denominator": []
         }
@@ -5127,19 +3992,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5184,19 +4037,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5241,19 +4082,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5362,19 +4191,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5419,19 +4236,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5476,19 +4281,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5533,19 +4326,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5590,19 +4371,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5647,19 +4416,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5704,19 +4461,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5761,19 +4506,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5818,19 +4551,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5875,19 +4596,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5932,19 +4641,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -5989,19 +4686,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6046,19 +4731,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6103,16 +4776,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "inscl1",
-            "inscl_visit1",
-            "inscl2",
-            "inscl_visit2",
-            "inscl3",
-            "inscl_visit3",
-            "inscl4",
-            "inscl_visit4",
-            "inscl5",
-            "inscl_visit5"
+            "inscl1"
           ],
           "denominator": []
         }
@@ -6157,19 +4821,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6214,45 +4866,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result_10",
-            "result_11",
-            "result_12",
-            "result_01",
-            "result_02",
-            "result_03",
-            "result_04",
-            "result_05",
-            "result_06",
-            "result_07",
-            "result_08",
-            "result_09",
-            "result1",
-            "result1_10",
-            "result1_11",
-            "result1_12",
-            "result1_01",
-            "result1_02",
-            "result1_03",
-            "result1_04",
-            "result1_05",
-            "result1_06",
-            "result1_07",
-            "result1_08",
-            "result1_09",
-            "result2",
-            "result2_10",
-            "result2_11",
-            "result2_12",
-            "result2_01",
-            "result2_02",
-            "result2_03",
-            "result2_04",
-            "result2_05",
-            "result2_06",
-            "result2_07",
-            "result2_08",
-            "result2_09"
+            "result"
           ],
           "denominator": []
         }
@@ -6297,19 +4911,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09",
-            "result10",
-            "result11",
-            "result12"
+            "result"
           ],
           "denominator": []
         }
@@ -6354,19 +4956,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6411,19 +5001,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6468,19 +5046,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6525,19 +5091,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6582,19 +5136,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6639,19 +5181,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6696,19 +5226,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6753,19 +5271,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6810,19 +5316,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -6948,19 +5442,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7005,19 +5487,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7062,19 +5532,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7119,19 +5577,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7257,19 +5703,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7314,19 +5748,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7371,19 +5793,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7428,19 +5838,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7485,19 +5883,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7542,19 +5928,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7599,19 +5973,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7656,8 +6018,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result1"
+            "result"
           ],
           "denominator": []
         }
@@ -7702,19 +6063,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7759,19 +6108,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7816,19 +6153,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7873,19 +6198,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09",
-            "result10",
-            "result11",
-            "result12"
+            "result"
           ],
           "denominator": []
         }
@@ -7930,19 +6243,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -7987,19 +6288,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8044,19 +6333,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8101,19 +6378,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8158,16 +6423,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "inscl1",
-            "inscl_visit1",
-            "inscl2",
-            "inscl_visit2",
-            "inscl3",
-            "inscl_visit3",
-            "inscl4",
-            "inscl_visit4",
-            "inscl5",
-            "inscl_visit5"
+            "inscl1"
           ],
           "denominator": []
         }
@@ -8212,19 +6468,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8269,19 +6513,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8326,19 +6558,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8383,8 +6603,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result1"
+            "result"
           ],
           "denominator": []
         }
@@ -8429,18 +6648,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "pop_a_0_5",
-            "visit_a_0_5",
-            "pop_c_0_5",
-            "visit_c_0_5",
-            "pop_a_6_14",
-            "visit_a_6_14",
-            "pop_c_6_14",
-            "visit_c_6_14",
-            "pop_a_anc",
-            "visit_a_anc",
-            "pop_c_anc",
-            "visit_c_anc"
+            "pop_a_0_5"
           ],
           "denominator": []
         }
@@ -8485,19 +6693,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8542,19 +6738,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8599,19 +6783,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8656,19 +6828,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8713,19 +6873,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8770,19 +6918,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8827,19 +6963,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8884,19 +7008,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8941,19 +7053,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -8998,19 +7098,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -9055,19 +7143,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -9112,19 +7188,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -9169,19 +7233,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -9226,19 +7278,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -9283,19 +7323,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -9340,19 +7368,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -9397,19 +7413,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -9518,19 +7522,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result10",
-            "result11",
-            "result12",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09"
+            "result"
           ],
           "denominator": []
         }
@@ -9575,19 +7567,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result01",
-            "result02",
-            "result03",
-            "result04",
-            "result05",
-            "result06",
-            "result07",
-            "result08",
-            "result09",
-            "result10",
-            "result11",
-            "result12"
+            "result"
           ],
           "denominator": []
         }
@@ -9632,32 +7612,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result",
-            "result_10",
-            "result_11",
-            "result_12",
-            "result_01",
-            "result_02",
-            "result_03",
-            "result_04",
-            "result_05",
-            "result_06",
-            "result_07",
-            "result_08",
-            "result_09",
-            "result1",
-            "result1_10",
-            "result1_11",
-            "result1_12",
-            "result1_01",
-            "result1_02",
-            "result1_03",
-            "result1_04",
-            "result1_05",
-            "result1_06",
-            "result1_07",
-            "result1_08",
-            "result1_09"
+            "result"
           ],
           "denominator": []
         }
@@ -9702,12 +7657,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result1",
-            "result2",
-            "result3",
-            "result4",
-            "result5",
-            "result6"
+            "result1"
           ],
           "denominator": []
         }
@@ -9797,66 +7747,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "r1m10",
-            "r2m10",
-            "r3m10",
-            "r4m10",
-            "r5m10",
-            "r1m11",
-            "r2m11",
-            "r3m11",
-            "r4m11",
-            "r5m11",
-            "r1m12",
-            "r2m12",
-            "r3m12",
-            "r4m12",
-            "r5m12",
-            "r1m1",
-            "r2m1",
-            "r3m1",
-            "r4m1",
-            "r5m1",
-            "r1m2",
-            "r2m2",
-            "r3m2",
-            "r4m2",
-            "r5m2",
-            "r1m3",
-            "r2m3",
-            "r3m3",
-            "r4m3",
-            "r5m3",
-            "r1m4",
-            "r2m4",
-            "r3m4",
-            "r4m4",
-            "r5m4",
-            "r1m5",
-            "r2m5",
-            "r3m5",
-            "r4m5",
-            "r5m5",
-            "r1m6",
-            "r2m6",
-            "r3m6",
-            "r4m6",
-            "r5m6",
-            "r1m7",
-            "r2m7",
-            "r3m7",
-            "r4m7",
-            "r5m7",
-            "r1m8",
-            "r2m8",
-            "r3m8",
-            "r4m8",
-            "r5m8",
-            "r1m9",
-            "r2m9",
-            "r3m9",
-            "r4m9",
-            "r5m9"
+            "r1m10"
           ],
           "denominator": []
         }
@@ -9901,55 +7792,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target",
-            "r1m10",
-            "r2m10",
-            "r3m10",
-            "r4m10",
-            "r1m11",
-            "r2m11",
-            "r3m11",
-            "r4m11",
-            "r1m12",
-            "r2m12",
-            "r3m12",
-            "r4m12",
-            "r1m1",
-            "r2m1",
-            "r3m1",
-            "r4m1",
-            "r1m2",
-            "r2m2",
-            "r3m2",
-            "r4m2",
-            "r1m3",
-            "r2m3",
-            "r3m3",
-            "r4m3",
-            "r1m4",
-            "r2m4",
-            "r3m4",
-            "r4m4",
-            "r1m5",
-            "r2m5",
-            "r3m5",
-            "r4m5",
-            "r1m6",
-            "r2m6",
-            "r3m6",
-            "r4m6",
-            "r1m7",
-            "r2m7",
-            "r3m7",
-            "r4m7",
-            "r1m8",
-            "r2m8",
-            "r3m8",
-            "r4m8",
-            "r1m9",
-            "r2m9",
-            "r3m9",
-            "r4m9"
+            "target"
           ],
           "denominator": []
         }
@@ -9994,56 +7837,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "target",
-            "r1m10",
-            "r2m10",
-            "r3m10",
-            "r4m10",
-            "r1m11",
-            "r2m11",
-            "r3m11",
-            "r4m11",
-            "r1m12",
-            "r2m12",
-            "r3m12",
-            "r4m12",
-            "r1m1",
-            "r2m1",
-            "r3m1",
-            "r4m1",
-            "r1m2",
-            "r2m2",
-            "r3m2",
-            "r4m2",
-            "r1m3",
-            "r2m3",
-            "r3m3",
-            "r4m3",
-            "r1m4",
-            "r2m4",
-            "r3m4",
-            "r4m4",
-            "r1m5",
-            "r2m5",
-            "r3m5",
-            "r4m5",
-            "r1m6",
-            "r2m6",
-            "r3m6",
-            "r4m6",
-            "r1m7",
-            "r2m7",
-            "r3m7",
-            "r4m7",
-            "r1m8",
-            "r2m8",
-            "r3m8",
-            "r4m8",
-            "r1m9",
-            "r2m9",
-            "r3m9",
-            "r4m9",
-            "visits"
+            "target"
           ],
           "denominator": []
         }
@@ -10088,10 +7882,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "result1",
-            "result2",
-            "result3",
-            "result4"
+            "result1"
           ],
           "denominator": []
         }
@@ -10938,17 +8729,7 @@
           "label": "ทั้งปี",
           "numerator": [
             "total_pt",
-            "total_pt_uc",
-            "all_mother",
-            "all_mother_uc",
-            "all_service",
-            "all_service_uc",
-            "have_service",
-            "have_service_uc",
-            "not_in_time",
-            "not_in_time_uc",
-            "not_less90",
-            "not_less90_uc"
+            "total_pt_uc"
           ],
           "denominator": []
         }
@@ -11516,17 +9297,7 @@
           "label": "ทั้งปี",
           "numerator": [
             "total_pt",
-            "total_pt_uc",
-            "all_mother",
-            "all_mother_uc",
-            "all_service",
-            "all_service_uc",
-            "have_service",
-            "have_service_uc",
-            "not_in_time",
-            "not_in_time_uc",
-            "not_less90",
-            "not_less90_uc"
+            "total_pt_uc"
           ],
           "denominator": []
         }
@@ -12852,12 +10623,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "vs_all",
-            "vs_uc",
-            "am_all",
-            "am_uc",
-            "pri_all",
-            "pri_uc"
+            "vs_all"
           ],
           "denominator": []
         }
@@ -13250,12 +11016,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "vs_all",
-            "vs_uc",
-            "am_all",
-            "am_uc",
-            "pri_all",
-            "pri_uc"
+            "vs_all"
           ],
           "denominator": []
         }
@@ -13381,26 +11142,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "person_year",
-            "times_year",
-            "person_q_1",
-            "times_q_1",
-            "person_q_2",
-            "times_q_2",
-            "person_q_3",
-            "times_q_3",
-            "person_q_4",
-            "times_q_4",
-            "person_year_diag",
-            "times_year_diag",
-            "person_q_1_diag",
-            "times_q_1_diag",
-            "person_q_2_diag",
-            "times_q_2_diag",
-            "person_q_3_diag",
-            "times_q_3_diag",
-            "person_q_4_diag",
-            "times_q_4_diag"
+            "person_year"
           ],
           "denominator": []
         }
@@ -13445,12 +11187,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "c",
-            "b",
-            "a",
-            "c_6_12",
-            "b_6_12",
-            "a_6_12"
+            "c"
           ],
           "denominator": []
         }
@@ -13495,40 +11232,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "p1",
-            "v1",
-            "p1_1",
-            "v1_1",
-            "p1_2",
-            "v1_2",
-            "p1_3",
-            "v1_3",
-            "p2",
-            "v2",
-            "p3",
-            "v3",
-            "p4",
-            "v4",
-            "p5",
-            "v5",
-            "p6",
-            "v6",
-            "p7",
-            "v7",
-            "p8",
-            "v8",
-            "p9",
-            "v9",
-            "p10",
-            "v10",
-            "p11",
-            "v11",
-            "p12",
-            "v12",
-            "p13",
-            "v13",
-            "p14",
-            "v14"
+            "p1"
           ],
           "denominator": []
         }
@@ -13573,23 +11277,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "p1",
-            "p1_1",
-            "p1_2",
-            "p1_3",
-            "p2",
-            "p3",
-            "p4",
-            "p5",
-            "p6",
-            "p7",
-            "p8",
-            "p9",
-            "p10",
-            "p11",
-            "p12",
-            "p13",
-            "p14"
+            "p1"
           ],
           "denominator": []
         }
@@ -13634,36 +11322,7 @@
           "id": "all",
           "label": "ทั้งปี",
           "numerator": [
-            "lab_visit",
-            "lab_post",
-            "f",
-            "v",
-            "m",
-            "o",
-            "mix",
-            "k",
-            "u",
-            "d_f",
-            "d_v",
-            "d_m",
-            "d_o",
-            "d_mix",
-            "d_k",
-            "d_u",
-            "opd",
-            "ipd",
-            "sex1",
-            "sex2",
-            "nation1",
-            "nation2",
-            "nation3",
-            "nation4",
-            "nation5",
-            "age1",
-            "age2",
-            "age3",
-            "age4",
-            "age5"
+            "lab_visit"
           ],
           "denominator": []
         }
