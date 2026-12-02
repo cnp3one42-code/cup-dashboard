@@ -1,0 +1,1 @@
+{"_id": {"$oid": "6b0afea553719074b4395ab4"}, "id": "33030aadb48bb766f602bf51a65c71b7", "hospcode": "06088", "areacode": "51040312", "flag_sent": "0", "date_com": "202611150614", "b_year": "2569", "age_y": "13", "education": "02", "total": 1, "ip": null, "_refreshed_at": {"$date": "2026-11-28T16:17:41.850Z"}, "_batch_id": "6b0afea553719074b4395ab3"}

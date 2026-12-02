@@ -27,7 +27,10 @@ build/
 tmp/
 logs/
 import/
-exports/
+exports/*
+# ยกเว้น: ดัมป์ MongoDB ที่ต้องส่งต่อ/ใช้กับเครื่อง production
+!exports/mongodb_*/
+!exports/mongodb_*.zip
 *.log
 
 # ---- editor / os ----
